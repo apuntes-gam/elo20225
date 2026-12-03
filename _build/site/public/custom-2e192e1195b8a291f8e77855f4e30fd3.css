@@ -1,0 +1,20 @@
+/* Oculta el texto original "Contents" del outline derecho */
+.myst-outline-title,
+aside[aria-label="Page contents"] h2,
+div[class*="outline"] > div:first-child,
+nav[aria-label="Contents"] > div:first-child {
+  font-size: 0 !important;
+}
+
+/* Reemplaza por "CONTENIDOS" manteniendo el estilo de cabecera */
+.myst-outline-title::before,
+aside[aria-label="Page contents"] h2::before,
+div[class*="outline"] > div:first-child::before,
+nav[aria-label="Contents"] > div:first-child::before {
+  content: "CONTENIDOS";
+  font-size: 0.75rem; /* 12px (text-xs en Tailwind) */
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: inherit;
+}
