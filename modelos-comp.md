@@ -1,14 +1,9 @@
 ---
 title: "Modelos de Cómputo"
 short_title: "Modelos de Cómputo"
-
-numbering:
-  heading_1: true
-  heading_2: true
-  heading_3: true
 ---
 
-## Modelo Teórico de Cómputo de Turing
+# Modelo Teórico de Cómputo de Turing
 
 :::{tip} Personas: Alan Turing (1912 - 1954)
 :class: dropdown
@@ -17,10 +12,9 @@ numbering:
 :label:02-turing
 :width: 30%
 :align: center
-
 ```
 
-Nació en Londres, en 1912. Su trabajo doctoral culminó con la demostración formal que era posible la existencia de una máquina universal capaz de realizar cualquier cálculo si se le daban las instrucciones adecuadas. Acuño la palabra *Algorirmo* como una secuencia de órdenes para alcanzar un objetivo. La idea base de su máquina teórica fue que la misma máquina física puede realizar cualquier tarea sólo cambiando las instrucciones. Como consecuencia, fundamentó que un sistema que compute datos consta de una máquina lógica y de instrucciones, lo que llamamos actualmente Hardware y Software.
+Nació en Londres, en 1912. Su trabajo doctoral culminó con la demostración formal que era posible la existencia de una máquina universal capaz de realizar cualquier cálculo si se le daban las instrucciones adecuadas. Acuño la palabra *Algoritmo* como una secuencia de órdenes para alcanzar un objetivo. La idea base de su máquina teórica fue que la misma máquina física puede realizar cualquier tarea sólo cambiando las instrucciones. Como consecuencia, fundamentó que un sistema que compute datos consta de una máquina lógica y de instrucciones, lo que llamamos actualmente Hardware y Software.
 
 En 1952 fue procesado bajo las leyes británicas de la época debido a su homosexualidad y sometido a una castración química como alternativa a la prisión. Murió en 1954 a los 41 años por envenenamiento con cianuro. Décadas más tarde, el gobierno británico emitió una disculpa oficial y en 2013 la reina Isabel II le otorgó un indulto póstumo, consagrando su estatus como una de las figuras más determinantes de la historia moderna.
 :::
@@ -93,7 +87,7 @@ Es una lista fija de instrucciones del tipo: "Si estoy en tal estado y leo tal s
 
 
 (von-neumann)=
-## Arquitectura de Von Neumann
+# Arquitectura de Von Neumann
 
 :::{tip} Personas: John Von Neumann (1903 - 1957)
 :class: dropdown
@@ -107,7 +101,7 @@ Es una lista fija de instrucciones del tipo: "Si estoy en tal estado y leo tal s
 En el año 1925 terminó su doctorado en Matemáticas en Budapest a los 22 años. En 1930 emigró a Estados Unidos para incorporarse a la Universidad de Princeton. En 1936 conoció a Alan Turing en dicha Universidad y se interesó en su trabajo sobre una máquina de cómputo universal. En base a esto, en 1945 formalizó en el informe sobre el EDVAC el modelo de diseño informático estándar que sigue vigente en la actualidad, basado en almacenar programas e instrucciones en la misma memoria física que los datos, junto con una CPU compuesta por unidad de control, unidad aritmético-lógica (ALU) y registros.
 :::
 
-### Descripción general
+## Descripción general
 
 El término *máquina de Von Neumann abarca* dos conceptos. En su sentido más estricto, describe una arquitectura donde instrucciones y datos conviven en el mismo sistema de almacenamiento (a diferencia de la arquitectura Harvard, que los separa en memorias distintas). Este modelo fue propuesto por John von Neumann en el año 1945, en su [informe técnico](./docs/[1945]Firstdraft-EDVAC.pdf) sobre la máquina de cómputo [{abbr}`EDVAC (Electronic Discrete Variable Automatic Computer)`](https://en.wikipedia.org/wiki/EDVAC) [@john1945first]. Por otro lado, en el lenguaje cotidiano, también se emplea para referirse a cualquier equipo que procesa datos siguiendo en forma secuencial un único hilo de instrucciones sobre cierto conjunto de datos. Esto significa que un computador Von Neumann es prácticamente cualquier sistema de cómputo actual, los que se describen en términos estructurales según el diagrama de la {numref}`Figura %s <modelo-neumann>`.
 
@@ -123,9 +117,23 @@ En resumen, la arquitectura base de los computadores modernos, está sustentada 
   1. **Programa almacenado:** Para que el procesador ejecute un código, tanto las instrucciones como los datos deben residir en la memoria principal del sistema.
   2. **Ejecución secuencial:** Todo programa almacenado es ejecutado instrucción tras instrucción en orden por la Unidad de Control.
 
-### Componentes del modelo de Neumann
+## Componentes del modelo de Neumann
 
 El componente principal de una arquitectura de Von Neumann es la Unidad Central de Procesamiento (CPU), la cual está compuesta por la unidad de control y la Unidad Aritmético-Lógica (ALU). La **CPU** se encarga de interactuar directamente con la **Memoria** del sistema y con los subsistemas de **Entrada y Salida** para ejecutar de manera continua una secuencia de instrucciones, conocida como programa, que procesa los datos y realiza las operaciones solicitadas.
+
+Según el modelo de Neumann, la memoria principal es un arreglo lineal de bytes donde cada celda (**registro de memoria**) almacena **1 byte (8 bits)** y posee una dirección única (usualmente expresada en hexadecimal, `0x...`).
+
+:::{note} Unidades Binarias de Almacenamiento (IEC)
+
+$$
+1\text{ [byte]} \triangleq 8\text{ [bits]}, \\
+1\text{ [KiB]} \triangleq 1024\text{ [bytes]}, \\
+1\text{ [MiB]} \triangleq 1024^2\text{ [bytes]}, \\
+1\text{ [GiB]} \triangleq 1024^3\text{ [bytes]}
+$$
+
+:::
+
 
 Toda esta ejecución está guiada por una señal de reloj periódica. Aunque llevar a cabo una sola instrucción requiere una serie de pasos internos, las tecnologías de implementación en los procesadores modernos permiten solapar estas etapas para lograr, idealmente, la ejecución de una instrucción por cada ciclo de reloj. Sin embargo, a pesar del rápido e importante incremento en la velocidad de la CPU, el rendimiento general del sistema se ve limitado por las operaciones de entrada/salida y por la memoria, cuyos avances en velocidad han sido más lentos en comparación con la tecnología del procesador.
 

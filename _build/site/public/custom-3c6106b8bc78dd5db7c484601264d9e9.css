@@ -1,8 +1,0 @@
-/* Oculta el texto original "Contents" del outline derecho */
-.myst-outline-title,
-aside[aria-label="Table of Contents"] h2,
-div[class*="outline"] > div:first-child,
-nav[aria-label="Document Outline"] > div:first-child {
-  font-size: 0 !important;
-}
-

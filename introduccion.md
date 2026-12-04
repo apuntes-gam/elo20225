@@ -1,9 +1,10 @@
 ---
 title: "Introducción"
 short_title: "Introducción"
+numbering: false
 ---
 
-## 1. ¿Por qué es necesaria esta asignatura?
+## ¿Por qué es necesaria esta asignatura?
 
 En la Ingeniería Electrónica convergen disciplinas como el control y automatización, procesamiento digital de señales (DSP), electrónica de potencia y gestión de energía, dispositivos y circuitos integrados, telecomunicaciones, radiofrecuencia y sistemas integrados. En todas ellas, el software actúa como el puente indispensable que gobierna y abstrae el hardware físico.
 
@@ -26,7 +27,7 @@ De acuerdo con el currículo **IEEE/ACM CS2023**, esta asignatura desarrolla tre
 
 ---
 
-## 2. Arquitectura y Progresión Curricular del Curso
+## Arquitectura y Progresión Curricular del Curso
 
 El curso articula competencias transversales de Ingeniería de Software —métodos de desarrollo, pruebas unitarias, pruebas de integración y control de versiones con **Git**— junto con una progresión gradual en tres unidades:
 
@@ -47,7 +48,7 @@ Para concretar estos conceptos en la práctica, trabajaremos sobre el ciclo comp
 
 ---
 
-## 3. Metodología para Desarrollar Soluciones
+## Metodología para Desarrollar Soluciones
 
 Construir software confiable —especialmente al utilizar asistentes de IA como herramienta de apoyo— exige rigor metodológico y análisis crítico antes de escribir código:
 

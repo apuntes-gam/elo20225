@@ -10,6 +10,8 @@ authors:
         - name: Magister en Ciencias de la Ingenería Electrónica, UTFSM
         - name: Ingeniero Civil Electrónico, mención Computadores y Sistemas Digitales, UTFSM
       orcid: https://orcid.org/0000-0002-2169-0253
+
+numbering: false
 ---
 
 # Descripción general
