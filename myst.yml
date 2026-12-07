@@ -24,7 +24,13 @@ project:
         - file: modelos-comp.md 
         - file: arquitectura-comp.md
     - file: diseno-modular.md 
-    - file: leng-progra.md
+    - file: LP-index.md
+      children:
+        - file: LP-machine.md
+        - file: LP-assembler.md
+        - file: LP-alto-nivel.md
+        - file: LP-exe-firmware.md
+        - file: LP-conclusion.md
     - file: C-index.md
       children:
         - file: C-descripcion.md

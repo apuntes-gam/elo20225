@@ -10,7 +10,7 @@ numbering:
 
 ## Desarrollo de Software
 
-En términos generales, el desarrollo de cualquier software basado en un lenguaje compilado (ver {ref}`compilado-interpretado`)se puede modelar a través del proceso descrito en la {numref}`Figura %s <compilacion-generica>`.
+En términos generales, el desarrollo de cualquier software basado en un lenguaje compilado se puede modelar a través del proceso descrito en la {numref}`Figura %s <compilacion-generica>`.
 
 ```{figure} images/compilacion-generica.png
 :label:compilacion-generica
