@@ -18,3 +18,14 @@ nav[aria-label="Document Outline"] > div:first-child::before {
   text-transform: uppercase;
   color: inherit;
 }
+
+
+/* Centra el contenedor y el SVG de los diagramas Mermaid en MyST */
+figure .mermaid,
+div[class*="mermaid"],
+figure svg[id^="mermaid-"] {
+  display: flex !important;
+  justify-content: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}

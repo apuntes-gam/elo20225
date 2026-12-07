@@ -8,56 +8,42 @@ numbering:
   heading_3: true
 ---
 
-# El código que ejecuta el procesador
+# Lenguaje de Máquina: El código que ejecuta el procesador
 
-%El condición de borde que define a una arquitectura de Neumann, en que tanto las instrucciones del programa como los datos se deben almacenar en el sistema de memoria. De este modo, el significado del contenido almacenado depende enteramente de la forma en que la CPU lo interprete. El código que hace funcionar un procesador se llama **Código de Máquina**. Cada tipo de procesador maneja su propio Lenguaje de Máquina. 
+% La condición de borde que define a una arquitectura de Von Neumann es que tanto las instrucciones del programa como los datos se almacenan en el mismo sistema de memoria. De este modo, el significado del contenido almacenado depende enteramente de la forma en que la CPU lo interprete.
 
-El Código Máquina (o Lenguaje de Máquina) es el único lenguaje que el procesador (CPU) entiende y ejecuta directamente de forma física. Está formado exclusivamente por secuencias de ceros y unos (0 y 1), los cuales representan estados eléctricos dentro de los circuitos del chip (por ejemplo, 0 = voltaje bajo / apagado, 1 = voltaje alto / encendido).
-
-Para entenderlo de manera sencilla:
-
-* Es el idioma nativo del hardware: Cuando escribes un programa en Python (x = 5 + 3), el procesador no sabe leer palabras ni símbolos matemáticos. Para ejecutar el programa, es necesario traducirlo a una cadena binaria como 10110000 00000101... para que los componentes internos del procesador puedan abrir y cerrar compuertas lógicas y realizar la suma.
-
-* Cada instrucción tiene dos partes: Dentro de esa secuencia de bits, una parte le dice al procesador qué operación hacer (**opcode**, como sumar, mover un dato o saltar a otra línea) y la otra le indica con qué datos o registros trabajar (operandos).
-
-* Depende totalmente del procesador: No existe un único código máquina universal. El patrón de 0 y 1 que significa "sumar" en un procesador de computador (como Intel o Apple M4) es completamente distinto al de un microcontrolador (como el ATmega328P o un ARM Cortex-M4 de Arduino). Por eso, un programa en Código de Máquina para una arquitectura no funciona directamente en otra.
-
-:::{important} El puente final con la electrónica
-El código máquina es la frontera exacta entre el software y el hardware: son las órdenes binarias crudas que gobiernan los buses y unidades aritmético-lógicas (ALU) del procesador para que un programa cobre vida.
-:::
+El **Código de Máquina** (o Lenguaje de Máquina) es el único lenguaje que el procesador (CPU) entiende y ejecuta directamente de forma física. Está formado exclusivamente por secuencias de ceros y unos (`0` y `1`), los cuales representan estados eléctricos dentro de los circuitos del chip (por ejemplo, `0` = voltaje bajo / apagado, `1` = voltaje alto / encendido) (ver {numref}`Figura %s <machine-code>`).
 
 ```{figure} images/machine-code.png
-:label:machine-code
+:label: machine-code
 :width: 100%
 :align: center
+
+Cualquier programa en ejecución —por ejemplo, un videojuego— es el resultado del procesamiento de su respectivo código de máquina por parte de la CPU.
 ```
 
-# El código que puede escribir una persona
-
-Aunque el código máquina es el idioma natural de la CPU, escribir, leer o depurar miles de ceros y unos resulta prácticamente inviable para el ser humano. Para superar esta dificultad nació el **lenguaje Assembler (ensamblador)**, que funciona como una **traducción simbólica directa** del código máquina. El proceso que convierte el código escrito en Assembler al Código de Máquina final, se llama **ensamblado**.
-
-La relación entre ambos niveles se sustenta en cuatro principios:
+:::::{tip} Características principales del Lenguaje de Máquina
+:icon: false
 
 ::::{grid} 1 1 2 2
 
-:::{card} 1. Mnemónicos en lugar de bits
-En lugar de memorizar que la secuencia binaria `00001100` significa *"sumar dos registros"*, en Assembler se utilizan abreviaturas comprensibles llamadas **mnemónicos**, como `add` (sumar) o `mov` (mover datos).
+:::{card}
+:header: Idioma nativo del hardware ✏️
+Cuando se escribe una instrucción en un lenguaje de alto nivel como C (`int x = 5 + 3;`), el procesador no sabe leer palabras ni símbolos matemáticos. Para ejecutarla, es necesario traducirla a una secuencia binaria como `10110000 00000101...` para que los circuitos internos de la CPU abran y cierren compuertas lógicas y realicen la suma.
 :::
 
-:::{card} 2. Correspondencia 1 a 1 con el chip
-Cada línea de instrucción en Assembler equivale, por lo general, a **una única instrucción de código máquina**. Por ello es un lenguaje de **bajo nivel**: el programador manipula directamente registros internos de la CPU y direcciones de memoria.
+:::{card}
+:header: Depende totalmente del procesador ✨
+No existe un único código de máquina universal. El patrón de `0` y `1` que significa *"sumar"* en un procesador de computador (como Intel x86-64 o Apple M4) es completamente distinto al de un microcontrolador (como el ATmega328P o el ARM Cortex-M4 de Arduino). Por ello, un programa en código de máquina compilado para una arquitectura no funciona directamente en otra.
 :::
 
-:::{card} 3. Acoplamiento a la arquitectura
-Así como cada familia de procesadores tiene su propio código máquina, también posee su propio dialecto Assembler (por ejemplo, AVR para Arduino UNO clásico frente a ARM Thumb para Arduino UNO R4).
-:::
-
-:::{card} 4. El programa Ensamblador
-Como el procesador solo ejecuta `0` y `1`, una herramienta llamada **ensamblador** (*assembler*) traduce el archivo de texto escrito en lenguaje Assembler hacia el **código máquina** binario que finalmente se graba en memoria.
-:::
 ::::
 
+:::::
 
+# Lenguaje Assembler: El código que puede escribir una persona
+
+Aunque el código de máquina es el idioma natural de la CPU, escribir, leer o depurar miles de ceros y unos resulta prácticamente inviable para el ser humano. Para tender un puente entre el razonamiento humano y el hardware, surgió el **Lenguaje Assembler (ensamblador)**: una representación simbólica directa del código de máquina. El proceso mediante el cual se convierte un programa escrito en Assembler hacia el código de máquina final se denomina **ensamblado** (ver {numref}`Figura %s <assembler-machine-code>`).
 
 :::{figure}
 :label: assembler-machine-code
@@ -70,92 +56,175 @@ flowchart TD
     BIN -.->|Ejecuta físicamente| CPU(["Procesador / Circuitos CPU"])
 ```
 
-Diagrama que muestra la relación entre persona programadora, assember, código de máquina y procesador.
+Diagrama que muestra la relación entre la persona programadora, el Lenguaje Assembler, el código de máquina y el procesador.
 :::
 
+## Características del Lenguaje Assembler
+
+A diferencia de los lenguajes modernos de alto nivel, el Lenguaje Assembler opera directamente sobre la arquitectura interna del procesador. Sus propiedades fundamentales se resumen en cuatro aspectos:
+
+```{card}
+:header: **Propiedades clave**
+
+::::{grid} 1 1 2 2
+
+:::{card} 1. Mnemónicos en lugar de bits
+En lugar de memorizar que la secuencia binaria `00001100` significa *"sumar dos registros"*, en Assembler se utilizan abreviaturas comprensibles llamadas **mnemónicos**, como `add` (sumar) o `mov` (mover datos).
+:::
+
+:::{card} 2. Correspondencia 1 a 1 con el chip
+Cada línea de instrucción en Assembler equivale, por lo general, a **una única instrucción de código máquina**. Por ello es un lenguaje de **bajo nivel**: el programador manipula directamente registros internos de la CPU y direcciones de memoria.
+:::
+
+:::{card} 3. Acoplamiento a la arquitectura
+Así como cada familia de procesadores tiene su propio código de máquina, también posee su propio dialecto Assembler (por ejemplo, AVR para Arduino UNO clásico frente a ARM Thumb para Arduino UNO R4).
+:::
+
+:::{card} 4. El programa Ensamblador
+Como el procesador solo ejecuta `0` y `1`, una herramienta llamada **ensamblador** (*assembler*) traduce el archivo de texto escrito en Lenguaje Assembler hacia el **código máquina** binario que finalmente se graba en memoria.
+:::
+::::
+```
+
+## Síntesis del proceso de ensamblado
 
 :::{tip} Síntesis
-El **lenguaje Assembler es la cara legible del código máquina**: permite controlar cada ciclo y registro del hardware con precisión absoluta sin tener que programar a ciegas en binario, actuando como el último escalón antes de que las instrucciones se conviertan en señales eléctricas dentro del procesador.
+El **Lenguaje Assembler es la cara legible del código máquina**: permite controlar cada ciclo y registro del hardware con precisión absoluta sin tener que programar a ciegas en binario, actuando como el último escalón antes de que las instrucciones se conviertan en señales eléctricas dentro del procesador.
 
-La {numref}`Figura %s <ensamblado>` muestra un ejemplo de código de máquina para un procesador MIPS32. Este código de máquina actualmente se obtiene a través de un proceso que se llama "ensamblado". Este proceso consiste en traducir un lenguaje más cercano a las personas, que se llama "Lenguaje Assembler". Este lenguaje y el código de máquina asociado está muy acoplado al tipo de procesador que se quiere programar.
+La {numref}`Figura %s <ensamblado>` ilustra este flujo completo mediante un ejemplo real para un procesador MIPS32, evidenciando cómo tanto las instrucciones simbólicas en Assembler como su traducción binaria permanecen estrechamente acopladas a la arquitectura específica del procesador objetivo.
 :::
 
 ```{figure} images/ensamblado.png
-:label:ensamblado
+:label: ensamblado
 :width: 100%
 :align: center
 
-Secuencia de tres pasos de generación de un código que puede ejecutar un procesador: a) Una persona escribe el programa en Assembler; b) a través de un programa llamadado **ensamblador**, se genera el código de máquina; c) Finalmente, dicho código se puede ejecutar directamente en el hardware (procesador).
+Secuencia de tres pasos para generar código ejecutable: a) una persona escribe el programa en Assembler; b) mediante un programa llamado **ensamblador**, se genera el código de máquina; c) finalmente, dicho código binario se ejecuta directamente en el procesador.
 ```
 
 # El Salto hacia la Productividad: Lenguajes de Alto Nivel
 
-Sin embargo, programar directamente en Assembler resulta complejo, propenso a errores y obliga a reescribir el software cada vez que cambia el procesador. Para superar esta barrera, las personas que deben programar utilizan lenguajes de alto nivel (como C o C++) y recurren a la **compilación**: un proceso mediante el cual un programa traductor (el compilador) toma un código legible por humanos (que se llama "Código fuente") y lo transforma automáticamente en el código Assembler correspondiente a la arquitectura destino.
+Programar directamente en Assembler resulta complejo, propenso a errores y obliga a reescribir el software cada vez que cambia el procesador. Para superar esta barrera, quienes desarrollan software utilizan **lenguajes de alto nivel** (como C, C++ o Rust) y recurren a la **compilación**: un proceso mediante el cual un programa traductor (el **compilador**) toma un texto legible por personas —denominado **código fuente**— y lo transforma automáticamente en el código Assembler correspondiente a la arquitectura destino.
 
-El desarrollo de software se apoya en dos niveles sucesivos de traducción: 
+De este modo, el desarrollo de software compilado se apoya en dos niveles sucesivos de traducción:
 
-* Ensamblado (Assembler $\rightarrow$ Código de Máquina): El Lenguaje Assembler sustituye los bits por mnemónicos simbólicos más comprensibles para las personas, aunque sigue estando fuertemente acoplado a la arquitectura del hardware objetivo. El ensamblador traduce estas instrucciones al código de máquina final.
-  
-* Compilación (Alto Nivel $\rightarrow$ Assembler): Para abstraer los detalles del procesador y lograr portabilidad, escribimos programas en lenguajes de alto nivel como C, C++, Java, entre otros. El compilador lee ese código fuente como datos de entrada y genera automáticamente el código Assembler específico para la arquitectura destino (por ejemplo, x86-64 en un PC o Arm Cortex-M4 en una placa Arduino UNO R4).
+- **Compilación (Alto Nivel $\rightarrow$ Assembler):** Para abstraer los detalles del hardware y lograr portabilidad, se escriben programas en lenguajes de alto nivel como C o C++. El compilador analiza ese código fuente y genera automáticamente el código Assembler específico para la arquitectura destino (por ejemplo, x86-64 en un computador de escritorio o ARM Cortex-M4 en una placa Arduino UNO R4).
+- **Ensamblado (Assembler $\rightarrow$ Código de Máquina):** El Lenguaje Assembler sustituye los bits por mnemónicos simbólicos acoplados al procesador, y el programa **ensamblador** traduce finalmente estas instrucciones al código de máquina binario.
 
 ```{mermaid}
 flowchart LR
-    CF["<b>Código Fuente\n(C, C++, etc)</b><br/>Legible y portable"] -->|Compilador| ASM["<b>Lenguaje\nAssembler</b><br/>Simbólico, acoplado fuertemente a la CPU"]
+    CF["<b>Código Fuente<br/>(C, C++, etc.)</b><br/>Legible y portable"] -->|Compilador| ASM["<b>Lenguaje<br/>Assembler</b><br/>Simbólico, acoplado fuertemente a la CPU"]
     ASM -->|Ensamblador| CM["<b>Código de Máquina</b><br/>Binario ejecutable, residente en memoria y ejecutado por la CPU"]
 ```
 
 :::{note} Un mismo código de alto nivel, múltiples procesadores
-Debido a esta separación por capas, una misma línea en un lenguaje de alto nivel como `resultado = a + b` puede ejecutarse en plataformas completamente distintas sin modificar el código fuente. Al cambiar la arquitectura de destino (*compilación cruzada*), un compilador traducirá esa misma suma a instrucciones `add` de arquitectura **ARM** para un Arduino UNO R4, o a instrucciones `addl` de arquitectura **x86-64** para un computador de escritorio. Por razón, se dice que la compilación permite que una misma solución de software se pueda **portar** a distintas arquitecturas de procesadores.
+Debido a esta separación por capas, una misma instrucción en un lenguaje de alto nivel como `resultado = a + b;` puede ejecutarse en plataformas completamente distintas sin modificar el código fuente. Al cambiar la arquitectura de destino (*compilación cruzada*), un compilador traducirá esa misma suma a instrucciones `add` de arquitectura **ARM** para un Arduino UNO R4, o a instrucciones `addl` de arquitectura **x86-64** para un computador de escritorio. Por esta razón, se dice que la compilación permite **portar** una misma solución de software a distintas arquitecturas de procesadores.
 :::
-
 
 :::{tip} Personas: La conexión con Grace Hopper y el nacimiento del primer compilador
 :class: dropdown
 
 ```{figure} images/grace-hopper.png
-:label:hooper
+:label: hopper
 :width: 30%
 :align: center
 ```
 
 **Grace Murray Hopper** (Nueva York, 1906 – Arlington, 1992) fue una matemática, científica de la computación y contraalmirante de la Marina de los Estados Unidos. Tras obtener su doctorado en Matemáticas en la Universidad de Yale (1934), ingresó a la Reserva Naval en 1943, integrándose al equipo de programación de la computadora **Harvard Mark I** y, posteriormente, al desarrollo de la **UNIVAC I**.
 
-Hopper dedicó su carrera a abstraer la complejidad del hardware mediante lenguajes cercanos al razonamiento humano, su visión transformó la relación entre los seres humanos y el hardware. Convencida de que la programación debía ser accesible mediante expresiones cercanas al lenguaje natural y no restringida a especialistas capaces de memorizar códigos numéricos binarios u octales, impulsó el desarrollo de los primeros traductores automáticos y sentó las bases conceptuales del lenguaje **COBOL** (1959). Además, popularizó el término debugging (depuración) tras documentar en la bitácora del Mark II una polilla (bug) atrapada en un relé que provocaba un fallo de hardware.
-
+Hopper dedicó su carrera a abstraer la complejidad de los circuitos electrónicos mediante lenguajes cercanos al razonamiento humano, transformando para siempre la forma de programar computadoras. Convencida de que la programación debía expresarse de manera similar al lenguaje natural —y no restringirse a especialistas capaces de memorizar códigos binarios u octales—, impulsó el desarrollo de los primeros traductores automáticos (como el sistema **A-0**) y sentó las bases conceptuales del lenguaje **COBOL** (1959). Además, popularizó el término *debugging* (depuración) tras documentar en la bitácora del Mark II una polilla (*bug*) atrapada en un relé que provocaba un fallo de hardware.
 :::
+
 
 (compilado-interpretado)=
 # Tipos de Lenguajes: compilados e interpretados
 
-El procesador **únicamente maneja Lenguaje de Máquina** específico de su arquitectura. Para llevar el código fuente de alto nivel a producción existen dos mecanismos:
+Una vez comprendido cómo el código fuente llega hasta los circuitos del procesador mediante la compilación, surge una distinción fundamental en ciencias de la computación e ingeniería de software: **no todos los lenguajes de programación se traducen al código de máquina de la misma manera**. Esto significa que existen varios métodos para llevar el código fuente de alto nivel a Lenguaje de Máquina. Dependiendo del momento en que el código fuente se transforma en instrucciones ejecutables por el hardware, los lenguajes de alto nivel se clasifican principalmente en **compilados**, **interpretados** y **híbridos (compilación intermedia o JIT)**.
 
-::::{tab-set}
-:::{tab-item} Lenguajes Compilados (C, C++, Rust, Go)
-La traducción ocurre **una sola vez** durante la etapa de desarrollo:
+## Lenguajes Compilados (Traducción Anticipada)
 
-1. **Archivo de Código Fuente:** Escrito en lenguaje de alto nivel (ej. `.c`).
-2. **Compilador:** Genera el código en **Assembler** dependiente del procesador objetivo.
-3. **Ensamblador:** Traduce el código assembler a **Código de Máquina**.
+En un **lenguaje compilado** (como **C**, **C++** o **Rust**), todo el código fuente se traduce completamente al **código de máquina** nativo de la arquitectura destino *antes* de que el programa sea ejecutado por el usuario final.
 
-```c
-#include <stdio.h>
+* **Flujo de trabajo:** Se escribe el código fuente (`.c`), se invoca al compilador (`gcc`, `clang`), y este genera un archivo binario ejecutable independiente (por ejemplo, `.exe` en Windows, un binario ELF en Linux/macOS, o un archivo `.hex`/`.bin` para grabar en la memoria Flash de un microcontrolador).
+* **Independencia en tiempo de ejecución:** Una vez generado el ejecutable, el computador o microcontrolador destino **no necesita tener instalado el compilador** ni el código fuente original para correr el programa; la CPU ejecuta las instrucciones binarias directamente.
+* **Ventaja principal:** Máxima velocidad de ejecución y consumo mínimo de memoria RAM, lo que los convierte en el estándar indiscutido para sistemas operativos, motores de videojuegos y **sistemas embebidos** (como placas Arduino o ESP32).
 
-int main() {
-    printf("Hola Mundo desde C en Intel\n");
-    return 0;
-}
+:::{figure}
+:label: modelo-compilado
+:align: center
+
+```{mermaid}
+flowchart TB
+    subgraph Compilado["Modelo Compilado (Ej. C, C++)"]
+        direction LR
+        C_SRC["Código Fuente<br/>(programa.c)"] -->|"Compilador<br/>(Antes de ejecutar)"| C_BIN["Binario Nativo<br/>(Código de Máquina)"]
+        C_BIN -->|"Ejecución directa"| C_CPU(["CPU"])
+    end
 ```
+
+Flujo de trabajo para lenguajes compilados 
 :::
 
-:::{tab-item} Lenguajes Interpretados (Python, JS, Bash, Ruby, PHP)
-La traducción ocurre **en tiempo de ejecución**, instrucción por instrucción:
+## Lenguajes Interpretados (Traducción en Tiempo Real)
 
-1. El **Intérprete** analiza la sintaxis y semántica de cada línea del código fuente.
-2. Genera un código intermedio (*Bytecode*) ejecutado por una Máquina Virtual que utiliza rutinas previamente compiladas.
-3. Cada vez que el programa corre en producción se repite el proceso de interpretación.
+En un **lenguaje interpretado** (como **Python**, **JavaScript** o **Bash**), no se genera previamente un archivo ejecutable en código de máquina nativo. En su lugar, existe un programa residente en el sistema llamado **intérprete**, el cual lee el código fuente línea por línea (o bloque por bloque), analiza cada instrucción y la ejecuta en ese preciso instante.
+
+* **Flujo de trabajo:** Se escribe el archivo de texto con el código fuente (por ejemplo, `script.py`) y se entrega directamente al intérprete (`python3 script.py`), que actúa como intermediario continuo entre el código y el procesador.
+* **Dependencia en tiempo de ejecución:** Para que el programa funcione en otra máquina, es indispensable que dicha máquina cuente con el intérprete correspondiente instalado.
+* **Ventaja principal:** Alta velocidad de desarrollo, facilidad para realizar pruebas interactivas y portabilidad inmediata del código fuente sin necesidad de recompilar para cada sistema operativo. Como contrapartida, su ejecución es más lenta y requiere mayor capacidad de memoria y procesamiento debido a la sobrecarga del intérprete.
+
+:::{figure}
+:label: modelo-interpretado
+:align: center
+
+```{mermaid}
+flowchart TB
+    subgraph Interpretado["Modelo Interpretado (Ej. Python)"]
+        direction LR
+        I_SRC["Código Fuente<br/>(script.py)"] -->|"Lectura en vivo"| INT["Programa Intérprete<br/>(Traduce y ejecuta)"]
+        INT <-->|"Instrucciones en tiempo real"| I_CPU(["CPU"])
+    end
+```
+
+Flujo de trabajo para lenguajes interpretados
+:::
+## El Enfoque Híbrido: Bytecode y Máquinas Virtuales
+
+Muchos lenguajes modernos (como **Java**, **C#** o la implementación estándar de **Python**) combinan ambas estrategias para equilibrar portabilidad y rendimiento:
+
+1. **Compilación intermedia:** El código fuente se compila primero a un lenguaje intermedio compacto llamado **bytecode** (no es código de máquina de ningún procesador real, sino un código universal diseñado para una CPU imaginaria).
+2. **Ejecución en Máquina Virtual:** Un entorno en tiempo de ejecución —como la **JVM** (*Java Virtual Machine*) o el **CLR** de .NET— interpreta ese *bytecode* o lo compila al vuelo hacia código de máquina nativo mediante técnicas **JIT** (*Just-In-Time Compilation*).
+
+## Comparativa Técnica para Ingeniería
+
+::::{grid} 1 1 2 2
+
+:::{card}
+:header: **¿Cuándo elegir un Lenguaje Compilado (C / C++)?**
+* Cuando el hardware tiene **recursos limitados** (microcontroladores con pocos kilobytes de RAM y sin sistema operativo).
+* Cuando se requiere **respuesta en tiempo real**, control preciso de tiempos y acceso directo a registros o periféricos.
+* En software de base: kernels de sistemas operativos, controladores de dispositivos (*drivers*) y simulaciones de alto rendimiento.
+:::
+
+:::{card}
+:header: **¿Cuándo elegir un Lenguaje Interpretado (Python)?**
+* Para **prototipado rápido**, análisis de datos, visualización científica y automatización de tareas en computadores de escritorio o servidores.
+* Cuando el tiempo de desarrollo humano es más crítico que los milisegundos de ejecución del procesador.
+* Como herramienta complementaria en ingeniería para probar algoritmos antes de implementarlos en C sobre el hardware definitivo.
 :::
 ::::
 
+| Criterio | Lenguajes Compilados (C, C++, Rust) | Lenguajes Interpretados (Python, JS, Bash) |
+| :--- | :--- | :--- |
+| **Momento de traducción** | Anticipada (*Ahead-of-Time*), antes de ejecutar. | En tiempo real, mientras se ejecuta el programa. |
+| **Artefacto distribuido** | Archivo binario ejecutable en código de máquina. | Archivo de texto con el código fuente original. |
+| **Velocidad de ejecución** | Muy alta (ejecución nativa directa en la CPU). | Menor (existe sobrecarga por traducción continua). |
+| **Detección de errores de sintaxis** | Antes de ejecutar (el compilador detiene la generación del binario). | Durante la ejecución, al alcanzar la línea defectuosa. |
+| **Uso en sistemas embebidos** | Estándar de la industria (firmware y control de hardware). | Limitado a placas con suficiente memoria (ej. MicroPython en ESP32). |
+
+:::{tip} ¿Por qué este curso utiliza C?
+En ingeniería electrónica y de sistemas computacionales, **C** representa el equilibrio ideal: ofrece la claridad estructural de un lenguaje de alto nivel, pero al ser **compilado directamente a código de máquina**, permite comprender exactamente cómo cada instrucción y variable se traduce al hardware real sin capas ocultas entre el programa y el procesador.
+:::
 
 :::{tip} Término «bug» en Ciencias de la Computación
 :class: dropdown
