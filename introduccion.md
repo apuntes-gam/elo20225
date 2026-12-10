@@ -39,13 +39,15 @@ flowchart LR
 
 ### Arquitectura Tecnológica IoT Simplificada
 
-Para concretar estos conceptos en la práctica, trabajaremos sobre el ciclo completo de un sistema embebido conectado:
+Para concretizar estos conceptos, se utilizará un sistema de software/hardware básico:
 
 1. **Entrada (Hardware):** Sensores y dispositivos que recopilan datos físicos sin procesar (ej. sensor ultrasónico de distancia).
 2. **Procesamiento (Firmware C/C++):** Microcontrolador (ej. Arduino UNO / ATmega328P) programado mediante compilación cruzada desde **VS Code + PlatformIO**.
 3. **Salida (Hardware):** Actuadores gobernados por señales eléctricas o PWM (ej. puente H y motor DC).
 4. **Interfaz de Usuario (Software Host):** Panel de control (*Dashboard*) en el computador anfitrión que se comunica vía UART/Serial o WiFi para recibir telemetría y enviar órdenes.
 
+
+<!--
 ---
 
 ## Metodología para Desarrollar Soluciones
@@ -107,3 +109,4 @@ void writeRegister(byte reg, byte value) {
 Los paradigmas no son excluyentes: la **Programación Orientada a Objetos (POO)** encapsula datos y métodos en clases (`SensorDistancia`, `Motor`), pero internamente sus métodos se implementan mediante **flujo procedural** (llamadas a funciones) e **instrucciones imperativas** (secuencias, bucles y modificación de variables de estado).
 :::
 
+-->

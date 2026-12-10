@@ -23,7 +23,12 @@ project:
       children: 
         - file: modelos-comp.md 
         - file: arquitectura-comp.md
-    - file: diseno-modular.md 
+    - file: DM-index.md
+      children:
+        - file: DM-introduccion.md 
+        - file: DM-que-resolver.md
+        - file: DM-como-resolver.md
+        - file: DM-sintesis.md
     - file: LP-index.md
       children:
         - file: LP-machine.md
@@ -53,7 +58,6 @@ site:
     #  url: /website-metadata
   template: book-theme
   title: "Programación Procedural y Orientada a Objetos"
-  style: custom.css
   actions:
     #- title: A URL
     #  url: https://mystmd.org
@@ -61,6 +65,7 @@ site:
     primary_sidebar_header: ""
     primary_sidebar_footer: ""
   options:
+    style: custom.css
     execute:
       execute_notebooks: "force"
     numbering: true
