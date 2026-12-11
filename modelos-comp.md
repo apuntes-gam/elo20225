@@ -137,3 +137,12 @@ $$
 
 Toda esta ejecución está guiada por una señal de reloj periódica. Aunque llevar a cabo una sola instrucción requiere una serie de pasos internos, las tecnologías de implementación en los procesadores modernos permiten solapar estas etapas para lograr, idealmente, la ejecución de una instrucción por cada ciclo de reloj. Sin embargo, a pesar del rápido e importante incremento en la velocidad de la CPU, el rendimiento general del sistema se ve limitado por las operaciones de entrada/salida y por la memoria, cuyos avances en velocidad han sido más lentos en comparación con la tecnología del procesador.
 
+# Arquitectura de Von Neumann en la actualidad
+
+La {numref}`Figura %s <modelo-01>` muestra un modelo de un sistema de cómputo general. En términos generales, estos sistemas se organizan en capas lógicas: a) los programas que los usuarios ejecutan, b) el **Kernel (Sistema Operativo)** y c) el **Hardware** (CPU con jerarquía de caché `L1`, `MLC`, `LLC`, memoria principal y periféricos de Entrada/Salida).
+
+```{figure} images/modelo-01.png
+:label:modelo-01
+:width: 80%
+:align: center
+```

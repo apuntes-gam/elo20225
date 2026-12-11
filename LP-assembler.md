@@ -26,6 +26,21 @@ flowchart TD
 Diagrama que muestra la relación entre la persona programadora, el Lenguaje Assembler, el código de máquina y el procesador.
 :::
 
+:::{tip} Personas: Kathleen Booth y la invención del Lenguaje Assembler
+:class: dropdown
+
+
+```{figure} images/booth.png
+:label: booth
+:width: 70%
+:align: center
+```
+
+**Kathleen Booth** (Stourbridge, 1922 – 2022) fue una matemática y científica de la computación británica pionera en la creación del **primer lenguaje ensamblador (Assembler)** de la historia. A finales de la década de 1940, mientras trabajaba en el diseño de las computadoras **ARC** (*Automatic Relay Calculator*) y **APE(X)C** en el Birkbeck College de la Universidad de Londres, desarrolló un sistema denominado **Contracted Notation** (notación abreviada). Este lenguaje permitía escribir instrucciones mediante símbolos comprensibles para el ser humano en lugar de ingresar secuencias binarias directamente al hardware, sentando las bases de los mnemónicos modernos y culminando en la publicación del primer libro dedicado a la programación en ensamblador (*Programming for an Automatic Digital Calculator*, 1958).
+:::
+
+
+
 # Características del Lenguaje Assembler
 
 A diferencia de los lenguajes modernos de alto nivel, el Lenguaje Assembler opera directamente sobre la arquitectura interna del procesador. Sus propiedades fundamentales se resumen en cuatro aspectos:

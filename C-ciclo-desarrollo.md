@@ -13,10 +13,11 @@ numbering:
 En términos generales, el desarrollo de cualquier software basado en un lenguaje compilado se puede modelar a través del proceso descrito en la {numref}`Figura %s <compilacion-generica>`.
 
 ```{figure} images/compilacion-generica.png
-:label:compilacion-generica
+:label: compilacion-generica
 :width: 100%
 :align: center
 
+Proceso general de desarrollo y compilación de software.
 ```
 
 ## Ciclo de Compilación específico de C
@@ -52,7 +53,6 @@ int main() {
 
 ---
 
-
 ## Compilación Nativa vs. Compilación Cruzada
 
 Dependiendo de la arquitectura donde se compila y dónde se ejecuta el binario, distinguimos dos escenarios:
@@ -69,3 +69,43 @@ Dependiendo de la arquitectura donde se compila y dónde se ejecuta el binario, 
 ::::
 
 ---
+
+## Laboratorio Interactivo: Experimentando con el Ciclo de Compilación
+
+En el siguiente entorno interactivo puedes modificar el código fuente en C, alterar los límites o el paso del ciclo `for`, y observar tanto la **salida en consola** como la recompilación en tiempo real mediante `gcc`.
+
+:::{tip} Desafíos rápidos para probar en el editor
+1. **Modificar el rango:** Cambia la condición `i < 5` por `i <= 10` y observa cómo cambia la salida sin modificar la estructura del programa.
+2. **Simular lectura de sensor:** Reemplaza el cálculo lineal por una conversión a voltaje (por ejemplo, `float voltaje = (valor_adc * 5.0) / 1023.0;` como en un conversor ADC de 10 bits) e imprímelo usando el especificador `%.2f`.
+3. **Explorar el flujo de compilación:** Introduce deliberadamente un error de sintaxis (por ejemplo, omite un `;`) para observar cómo el **Compilador** detiene el proceso antes de generar el binario ejecutable.
+:::
+
+
+```{code} C++
+#include <stdio.h>
+
+int main() {
+    printf("Iniciando muestreo de sensor...\n");
+
+    for (int i = 0; i < 5; i++) {
+        int valor_adc = i * 250;
+        printf("Muestra %d: ADC = %d\n", i, valor_adc);
+    }
+
+    printf("Muestreo finalizado.\n");
+    return 0;
+}
+```
+
+```{iframe} https://onecompiler.com/embed/c?hideNew=true&hideLanguageSelection=true&theme=light
+:width: 100%
+:align: center
+:label: onecompiler-for
+```
+
+
+Editor interactivo de C: modificación y ejecución en tiempo real de un ciclo `for`.
+
+:::{note} Nota sobre la compilación en línea
+Este entorno ejecuta el código mediante **compilación nativa** en un servidor remoto con `gcc`. Al realizar cualquier cambio en el editor de la izquierda, el panel derecho recompila y ejecuta automáticamente el binario resultante.
+:::
