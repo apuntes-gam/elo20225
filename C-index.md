@@ -1,9 +1,11 @@
 ---
 title: "Programación Procedural-Imperativa en Lenguaje C"
-short_title: "4. Lenguaje C"
+short_title: "Lenguaje C"
+numbering:
+  headings: true
+  heading_1: true
+  heading_2: false
 ---
-
-# Programación Procedural-Imperativa en Lenguaje C
 
 En los capítulos anteriores establecimos **cómo descomponer un problema de ingeniería** mediante interfaces y algoritmos (Diseño Modular), **sobre qué arquitectura física se ejecuta** (Modelos de Cómputo Von Neumann) y **cómo las instrucciones se traducen hasta convertirse en ejecutables o firmware** (Lenguajes de Programación).
 
@@ -16,12 +18,11 @@ En este capítulo damos el salto hacia la **implementación práctica**. Para el
 
 ---
 
-## Hoja de Ruta del Capítulo
+# Hoja de Ruta del Capítulo
 
 Cada subsección de este capítulo desarrolla una pieza clave para traducir un diseño modular hacia código C funcional, verificable y compilado para hardware real:
 
 ::::{grid} 1 1 2 2
-:gutter: 3
 
 :::{card} **Fundamentos y Entorno de C**
 :link: C-descripcion
@@ -46,7 +47,7 @@ Arreglos contiguos, cadenas de caracteres (`'\0'`), mapas de memoria Von Neumann
 
 ---
 
-## Del Modelo Conceptual al Código C
+# Del Modelo Conceptual al Código C
 
 El siguiente diagrama resume cómo los conceptos de los capítulos previos convergen en las herramientas específicas de este capítulo:
 

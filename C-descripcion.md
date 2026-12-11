@@ -1,6 +1,8 @@
 ---
 title: "Descripción general"
 short_title: "Descripción"
+numering:
+   start: 1
 ---
 
 ## Descripción General
