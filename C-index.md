@@ -27,6 +27,7 @@ Cada subsección de este capítulo desarrolla una pieza clave para traducir un d
 :::{card} **Fundamentos y Entorno de C**
 :link: C-descripcion
 Origen histórico, características *bare-metal*, estándares ISO (`C99`–`C23`), configuración del entorno (**VS Code + GCC / PlatformIO**) y etapas del **ciclo de compilación** nativa y cruzada.
+%%%%C-descripcion.md, C-IDE.md y C-ciclo-desarrollo.md%%%%%
 :::
 
 :::{card} **Sintaxis Base, Tipos y Control Imperativo**
