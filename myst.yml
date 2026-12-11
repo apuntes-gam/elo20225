@@ -35,18 +35,18 @@ project:
         - file: LP-conclusion.md
     - file: C-index.md
       children:
-        - file: C-descripcion.md
-        - file: C-ciclo-desarrollo.md
-        #- file: lenguaje-C.md
-        - file: C-variables.md
-        - file: C-arreglos.md
-        - file: C-scope.md
-        - file: C-casting.md
-        - file: C-funciones.md
-        - file: C-enums.md
-        - file: C-memoria-punteros.md
-        - file: C-IDE.md
-        - file: C-hola-mundo.md
+        - file: C-descripcion.md       # Origen, características y estándares de C
+        - file: C-IDE.md               # Entorno de desarrollo (VS Code, GCC, PlatformIO)
+        - file: C-ciclo-desarrollo.md  # Ciclo de compilación (nativa vs. cruzada)
+        - file: C-hola-mundo.md        # Primer programa, E/S (printf/scanf) y operadores
+        - file: C-variables.md         # Variables, tipos primitivos y <stdint.h>
+        - file: C-casting.md           # Conversión de tipos (implícita y casting)
+        - file: C-control-flujo.md     # Estructuras de control (if, switch, for, while) [extraído de C-hola-mundo.md]
+        - file: C-funciones.md         # Funciones, modularización (.h/.c) y paso de parámetros
+        - file: C-scope.md             # Alcance y clases de almacenamiento (auto, static, extern)
+        - file: C-arreglos.md          # Arreglos unidimensionales, matrices y strings
+        - file: C-memoria-punteros.md  # Organización de memoria y punteros
+        - file: C-enums.md             # Tipos definidos por el usuario (enum / typedef)
     - file: POO-index.md
     - file: INT-index.md
   exports:
