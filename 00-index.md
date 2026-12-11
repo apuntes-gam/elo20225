@@ -117,7 +117,7 @@ Cadena de abstracción desde el código de máquina y Assembler hasta lenguajes 
 :::
 
 :::{card}
-:header: **4. Programación Procedural-Imperativa**
+:header: **4. Programación Procedural-Imperativa en Lenguaje C**
 Implementación práctica en Lenguaje C del paradigma procedural sobre sistemas de cómputo Von Neumann (computadores y microcontroladores), dominando tipos de datos, control de flujo, memoria, punteros y compilación cruzada.
 :::
 
