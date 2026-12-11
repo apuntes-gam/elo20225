@@ -1,6 +1,6 @@
 ---
 title: "Programación Procedural-Imperativa en Lenguaje C"
-short_title: "Lenguaje C"
+short_title: "Programación Procedural-Imperativa en Lenguaje C"
 numbering:
   headings: true
   heading_1: true
