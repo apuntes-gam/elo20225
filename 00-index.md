@@ -19,7 +19,7 @@ Apuntes diseñados para integrar el desarrollo de software estructurado (**C** y
 
 # Introducción
 
-En la {numref}`Figura %s.a <sist-comp-act>` se muestra un modelo general de tres niveles para los sistemas de cómputo actuales. Todos nuestros sistemas computacionales están montados sobre un hardware específico, el que es manejado por un software que se llama Sistema Operativo (por ejemplo, Windows, Linux, Android, MacOSX, etc) que permite ejecutar aplicaciones que son de utilidad para las personas que usan el sistema. En esta asignatura, se verá como construir programas y aplicaciones para estos sistemas, utilizandos ciertas metodologías.
+En la {numref}`Figura %s.a <sist-comp-act>` se muestra un modelo general de tres niveles para los sistemas de cómputo de propósito general. En ellos, el hardware físico es administrado por un **Sistema Operativo** (por ejemplo, Windows, Linux, Android o macOS), el cual permite ejecutar aplicaciones de utilidad para las personas. Sin embargo, en sistemas embebidos de recursos acotados —como los microcontroladores—, el software suele operar directamente sobre el silicio (*bare-metal*) sin un sistema operativo intermediario. En esta asignatura se estudiará cómo diseñar y construir programas para ambos entornos aplicando metodologías rigurosas de ingeniería.
 
 A diferencia de una carrera puramente centrada en el desarrollo de software, en Ingeniería Electrónica, programar no consiste únicamente en escribir instrucciones sintácticamente correctas en una pantalla, sino en gobernar sistemas físicos con restricciones estrictas de memoria, tiempo y energía. 
 
@@ -44,7 +44,7 @@ Esta jerarquía de capas está asociada de forma lineal con la malla curricular 
 :align: center
 :number: 1
 
-Sistema de Cómputo actual. a) Modelo de alto nivel de tres capas; b) Modelo de capas asociadas a diferentes asignaturas de Ingeniería Civil Electrónica UTFSM.
+Sistema de Cómputo actual. a) Modelo de alto nivel de tres capas; b) Modelo de capas; c) Asociación a diferentes asignaturas de Ingeniería Civil Electrónica UTFSM.
 ```
 
 Además, se debe tener en consideración que en Ingeniería Electrónica convergen disciplinas como el control y automatización, procesamiento digital de señales (DSP), electrónica de potencia y gestión de energía, dispositivos y circuitos integrados, telecomunicaciones, radiofrecuencia y sistemas integrados. Debido a esto, el software actúa como el puente indispensable que gobierna y abstrae el hardware físico.
@@ -70,7 +70,7 @@ De acuerdo con el currículo **IEEE/ACM CS2023**, esta asignatura desarrolla tre
 
 # Arquitectura y Progresión Curricular del Curso
 
-Para cerrar la brecha entre la ingeniería electrónica y el desarrollo de software profesional, la asignatura "Programación Procedural y Orientada a Objetos" se articula en 6 capítulos
+Para cerrar la brecha entre la ingeniería electrónica y el desarrollo de software profesional, la asignatura "Programación Procedural y Orientada a Objetos" se articula en 6 capítulos.
 
 ```{mermaid}
 %%{init: {'flowchart': {'padding': 18, 'nodeSpacing': 30, 'rankSpacing': 45, 'htmlLabels': true}}}%%
@@ -122,7 +122,7 @@ Implementación práctica en Lenguaje C del paradigma procedural sobre sistemas 
 :::
 
 :::{card}
-:header: **5. Programación Orientada o Objetos**
+:header: **5. Programación Orientada a Objetos**
 Escalamiento de la abstracción mediante la Programación Orientada a Objetos en C++: clases, encapsulamiento, herencia y polimorfismo aplicados al modelado reutilizable de componentes de hardware y software.
 :::
 

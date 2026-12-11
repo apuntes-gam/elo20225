@@ -37,10 +37,18 @@ project:
       children:
         - file: C-descripcion.md
         - file: C-ciclo-desarrollo.md
-        - file: lenguaje-C.md
+        #- file: lenguaje-C.md
         - file: C-variables.md
+        - file: C-arreglos.md
+        - file: C-scope.md
+        - file: C-casting.md
+        - file: C-funciones.md
+        - file: C-enums.md
+        - file: C-memoria-punteros.md
         - file: C-IDE.md
         - file: C-hola-mundo.md
+    - file: POO-index.md
+    - file: INT-index.md
   exports:
     - format: pdf
   bibliography:

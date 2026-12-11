@@ -79,3 +79,21 @@ Explicación paso a paso
 * `const int VOLTAJE_NOMINAL = 5;`: Crea una variable entera de solo lectura; si intentas modificarla después, el compilador marcará un error.
 * `%.2f`: El modificador `.2` indica a `printf` que muestre exactamente 2 cifras decimales.
 :::
+
+
+# Unidades Binarias de Almacenamiento (IEC)
+
+$$
+1\text{ [byte]} \triangleq 8\text{ [bits]}, \quad
+1\text{ [KiB]} \triangleq 1024\text{ [bytes]}, \quad
+1\text{ [MiB]} \triangleq 1024^2\text{ [bytes]}, \quad
+1\text{ [GiB]} \triangleq 1024^3\text{ [bytes]}
+$$
+
+Para consultar en tiempo de compilación cuántos bytes ocupa cualquier variable o tipo de dato en la arquitectura destino, se emplea el operador `sizeof()`:
+
+```c
+int32_t total = 0x8E3A5B;      // Ocupa 4 bytes consecutivos (00 8E 3A 5B)
+int16_t temperatura = 780;     // Ocupa 2 bytes consecutivos (03 0C)
+int64_t premio = 483729105672314589; // Ocupa 8 bytes consecutivos
+```
