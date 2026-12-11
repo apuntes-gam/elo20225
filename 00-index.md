@@ -123,12 +123,12 @@ Implementación práctica en Lenguaje C del paradigma procedural sobre sistemas 
 
 :::{card}
 :header: **5. Programación Orientada a Objetos**
-Escalamiento de la abstracción mediante la Programación Orientada a Objetos en C++: clases, encapsulamiento, herencia y polimorfismo aplicados al modelado reutilizable de componentes de hardware y software.
+(En desarrollo) Escalamiento de la abstracción mediante la Programación Orientada a Objetos en C++: clases, encapsulamiento, herencia y polimorfismo aplicados al modelado reutilizable de componentes de hardware y software.
 :::
 
 :::{card}
 :header: **6. Integración**
-Articulación completa del sistema IoT mediante comunicación serial o en red entre el firmware embebido y aplicaciones de interfaz gráfica (*Dashboards*) basadas en programación dirigida por eventos.
+(En desarrollo) Articulación completa del sistema IoT mediante comunicación serial o en red entre el firmware embebido y aplicaciones de interfaz gráfica (*Dashboards*) basadas en programación dirigida por eventos.
 :::
 ::::
 
