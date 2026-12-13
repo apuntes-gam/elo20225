@@ -1,6 +1,7 @@
 ---
 title: "Entorno de Desarrollo y Herramientas"
 short_title: "Entorno de desarrollo"
+label: "C-IDE"
 ---
 
 # Herramientas de Desarrollo en C

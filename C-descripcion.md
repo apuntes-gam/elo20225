@@ -1,6 +1,7 @@
 ---
 title: "Descripción general"
 short_title: "Descripción"
+label: "C-descripcion"
 numering:
    start: 1
 ---

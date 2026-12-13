@@ -1,7 +1,7 @@
 ---
 title: "Ciclo de Desarrollo de Software"
 short_title: "Ciclo de desarrollo"
-
+label: "C-ciclo-desarrollo"
 numbering:
   heading_1: true
   heading_2: true
