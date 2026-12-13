@@ -1,6 +1,7 @@
 ---
 title: "Estructuras de control de flujo"
 short_title: "Control de flujo"
+label: "C-control-flujo"
 ---
 
 # Estructuras Condicionales (`if`, `else if`, `else`)

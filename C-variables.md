@@ -1,5 +1,6 @@
 ---
 title: "Variable y Constantes"
+label: "C-variables"
 short_title: "Variables y Constantes"
 ---
 

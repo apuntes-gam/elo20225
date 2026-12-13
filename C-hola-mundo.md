@@ -1,5 +1,6 @@
 ---
 title: "Primer programa y operadores"
+label: "C-hola-mundo"
 short_title: "Primer programa"
 ---
 

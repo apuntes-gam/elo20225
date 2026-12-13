@@ -35,6 +35,11 @@ Origen histórico, características *bare-metal*, estándares ISO (`C99`–`C23`
 :::{card} **Sintaxis Base, Tipos y Control Imperativo**
 :link: C-hola-mundo
 Estructura mínima de un programa, entrada/salida estándar (`printf`/`scanf`), variables, tipos de ancho fijo (`<stdint.h>`), *casting*, operadores y estructuras de decisión y repetición (`if`, `switch`, `for`, `while`).
+
+* {ref}`4.4 Primer programa <C-hola-mundo>`
+* {ref}`4.5 Variables y Constante <C-variables>`
+* {ref}`4.6 Conversión de Tipos de Datos <C-casting>`
+* {ref}`4.7 Control de flujo <C-control-flujo>`
 :::
 
 :::{card} **Modularización Procedural y Alcance**
