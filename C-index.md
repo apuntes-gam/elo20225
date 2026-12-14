@@ -28,7 +28,7 @@ Cada subsección de este capítulo desarrolla una pieza clave para traducir un d
 Origen histórico, características *bare-metal*, estándares ISO (`C99`–`C23`), configuración del entorno (**VS Code + GCC / PlatformIO**) y etapas del **ciclo de compilación** nativa y cruzada. Estructura mínima de un programa, entrada/salida estándar (`printf`/`scanf`).
 
 * {ref}`4.1 Descripción<C-descripcion>`
-* {ref}`4.2 Entornos de desarrollo<C-IDE>`
+* {ref}`4.2 Entorno de desarrollo<C-IDE>`
 * {ref}`4.3 Ciclo de desarrollo<C-ciclo-desarrollo>`
 * {ref}`4.4 Primer programa <C-hola-mundo>`
 :::
@@ -38,12 +38,12 @@ Variables, tipos de ancho fijo (`<stdint.h>`), alcance (*scope*) y clases de alm
 
 * {ref}`4.5 Variables y Constantes <C-variables>`
 * {ref}`4.6 Ámbito de variables <C-scope>`
-* {ref}`4.7 Conversión de Tipos de Datos <C-casting>`
+* {ref}`4.7 Conversión de tipos de datos <C-casting>`
 * {ref}`4.8 Control de flujo <C-control-flujo>`
 :::
 
 :::{card} **Modularización Procedural**
-Traducción de contratos de diseño a funciones y archivos `.h`/`.c`, paso de parámetros por valor y por referencia, recursividad.
+Traducción de contratos de diseño a funciones y archivos `.h`/`.c`, paso de parámetros por valor y por referencia.
 
 * {ref}`4.9 Funciones <C-funciones>`
 * {ref}`4.10 Diseño Modular en C <C-diseno-modular>`
@@ -52,9 +52,9 @@ Traducción de contratos de diseño a funciones y archivos `.h`/`.c`, paso de pa
 :::{card} **Memoria, Punteros y Estructuras de Datos**
 Arreglos contiguos, cadenas de caracteres (`'\0'`), mapas de memoria Von Neumann, aritmética y uso de **punteros**, y definición de tipos simbólicos mediante `enum` y `typedef`.
 
-* {ref}`4.10 Arreglos <C-arreglos>`
-* {ref}`4.11 Memoria y punteros <C-memoria-punteros>`
-* {ref}`4.12 Enumeraciones <C-enums>`
+* {ref}`4.11 Arreglos <C-arreglos>`
+* {ref}`4.12 Memoria y punteros <C-memoria-punteros>`
+* {ref}`4.13 Enumeraciones <C-enums>`
 
 :::
 ::::

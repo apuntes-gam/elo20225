@@ -1,6 +1,6 @@
 ---
 title: "Diseño modular en C"
-short_title: "Diseño modular"
+short_title: "Diseño modular en C"
 label: "C-diseno-modular"
 ---
 
