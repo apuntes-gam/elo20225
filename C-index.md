@@ -34,20 +34,20 @@ Origen histórico, características *bare-metal*, estándares ISO (`C99`–`C23`
 
 :::{card} **Sintaxis Base, Tipos y Control Imperativo**
 :link: C-hola-mundo
-Estructura mínima de un programa, entrada/salida estándar (`printf`/`scanf`), variables, tipos de ancho fijo (`<stdint.h>`), *casting*, operadores y estructuras de decisión y repetición (`if`, `switch`, `for`, `while`).
+Estructura mínima de un programa, entrada/salida estándar (`printf`/`scanf`), variables, tipos de ancho fijo (`<stdint.h>`), alcance (*scope*) y clases de almacenamiento (`static`, `auto`, `extern`), *casting*, operadores y estructuras de decisión y repetición (`if`, `switch`, `for`, `while`).
 
 * {ref}`4.4 Primer programa <C-hola-mundo>`
 * {ref}`4.5 Variables y Constante <C-variables>`
-* {ref}`4.6 Conversión de Tipos de Datos <C-casting>`
-* {ref}`4.7 Control de flujo <C-control-flujo>`
+* {ref}`4.6 Ámbito de variables <C-scope>`
+* {ref}`4.7 Conversión de Tipos de Datos <C-casting>`
+* {ref}`4.8 Control de flujo <C-control-flujo>`
 :::
 
 :::{card} **Modularización Procedural y Alcance**
 :link: C-funciones
-Traducción de contratos de diseño a funciones y archivos `.h`/`.c`, paso de parámetros por valor y por referencia, recursividad, alcance (*scope*) y clases de almacenamiento (`static`, `auto`, `extern`).
+Traducción de contratos de diseño a funciones y archivos `.h`/`.c`, paso de parámetros por valor y por referencia, recursividad.
 
-* {ref}`4.8 Funciones <C-funciones>`
-* {ref}`4.9 Ámbito de variables <C-scope>`
+* {ref}`4.9 Funciones <C-funciones>`
 :::
 
 :::{card} **Memoria, Punteros y Estructuras de Datos**

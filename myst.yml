@@ -39,10 +39,10 @@ project:
         - file: C-ciclo-desarrollo.md  # Ciclo de compilación (nativa vs. cruzada)
         - file: C-hola-mundo.md        # Primer programa, E/S (printf/scanf) y operadores
         - file: C-variables.md         # Variables, tipos primitivos y <stdint.h>
+        - file: C-scope.md             # Alcance y clases de almacenamiento (auto, static, extern)
         - file: C-casting.md           # Conversión de tipos (implícita y casting)
         - file: C-control-flujo.md     # Estructuras de control (if, switch, for, while) [extraído de C-hola-mundo.md]
         - file: C-funciones.md         # Funciones, modularización (.h/.c) y paso de parámetros
-        - file: C-scope.md             # Alcance y clases de almacenamiento (auto, static, extern)
         - file: C-arreglos.md          # Arreglos unidimensionales, matrices y strings
         - file: C-memoria-punteros.md  # Organización de memoria y punteros
         - file: C-enums.md             # Tipos definidos por el usuario (enum / typedef)

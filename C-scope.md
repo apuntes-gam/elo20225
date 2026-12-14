@@ -4,19 +4,23 @@ short_title: "Ámbito de variables"
 label: "C-scope"
 ---
 
-## Ámbito (*Scope*), Tiempo de Vida y Sombreado (*Shadowing*)
+## Ámbito (*Scope*) y Sombreado (*Shadowing*)
 
-En C, los bloques delimitados por llaves `{ ... }` determinan tanto el **ámbito de visibilidad** en el código fuente como el **tiempo de vida** de las variables en la memoria RAM:
+Una vez que sabemos declarar variables y constantes en memoria, el siguiente paso es comprender **dónde son visibles** dentro del código fuente (**ámbito** o *scope*) y **durante cuánto tiempo permanecen reservadas en RAM** (**tiempo de vida** o *lifetime*).
 
-1. **Variables Locales:** Declaradas dentro de una función o estructura de control (como `for (int i = 0; ...)`). Solo existen dentro de ese bloque y sus sub-bloques, almacenándose temporalmente en la pila (*stack*).
+En C, los bloques delimitados por llaves `{ ... }` (como el cuerpo de `main()` o un sub-bloque interno) determinan estas reglas:
+
+1. **Variables Locales:** Declaradas dentro de un bloque `{ ... }` o función. Solo existen y son accesibles dentro de ese bloque y sus sub-bloques, almacenándose temporalmente en la pila (*stack*).
 2. **Variables Globales:** Declaradas fuera de todas las funciones. Permanecen en memoria durante toda la ejecución del programa y son accesibles desde cualquier punto del archivo.
 3. **Sombreado (*Shadowing*):** Si un bloque declara una variable local con el mismo nombre que una global, **la variable local tiene prioridad** dentro de ese bloque y oculta temporalmente a la global.
 
 ```c
-int i, j; // Variables globales
+#include <stdio.h>
+
+int i, j; // Variables globales: visibles en todo el archivo
 
 void prueba() {
-    int i;    // Variable local a prueba(): oculta a la 'i' global
+    int i;    // Variable local a prueba(): oculta a la 'i' global (shadowing)
     i = 20;   // Modifica la 'i' local
     j = 12;   // Modifica la 'j' global (no existe 'j' local aquí)
 }
@@ -25,14 +29,17 @@ int main() {
     int j;    // Variable local a main(): oculta a la 'j' global
     i = 23;   // Modifica la 'i' global
     j = 100;  // Modifica la 'j' local de main()
+
     prueba();
-    // Aquí i global vale 23 y j local de main() sigue valiendo 100
+
+    // Aquí 'i' global sigue valiendo 23 y 'j' local de main() sigue valiendo 100
+    printf("i global = %d | j local de main = %d\n", i, j);
     return 0;
 }
 ```
 
 :::{warning} Criterio de Ingeniería sobre Variables Globales y Sombreado
-En firmware embebido y software modular, evita usar variables globales mutables para comunicar funciones entre sí; prefiere siempre el **paso de parámetros y valores de retorno**. Asimismo, evita reutilizar nombres de variables globales en ámbitos locales (*shadowing*), ya que dificulta la lectura y depuración del código.
+En firmware embebido y software modular, evita usar variables globales mutables para comunicar distintas partes del programa entre sí; más adelante veremos cómo pasar datos de forma segura mediante parámetros de funciones. Asimismo, evita reutilizar nombres de variables globales en ámbitos locales (*shadowing*), ya que dificulta la lectura y depuración del código.
 :::
 
 ---
@@ -44,11 +51,11 @@ Las clases de almacenamiento permiten controlar explícitamente tanto la visibil
 | Especificador | Ámbito (Visibilidad) | Tiempo de Vida en RAM | Uso Principal |
 | :--- | :--- | :--- | :--- |
 | **`auto`** | Local al bloque `{ ... }` | Temporal (se destruye al salir del bloque) | Clase por defecto de toda variable local; rara vez se escribe explícitamente. |
-| **`static` (local)** | Local a la función | Permanente (toda la ejecución) | Conserva el estado interno de una función entre llamadas sucesivas sin exponer una variable global. |
-| **`static` (global)** | Privado al archivo `.c` actual | Permanente (toda la ejecución) | **Encapsulamiento modular:** oculta variables o funciones auxiliares internas para que otros `.c` no puedan acceder a ellas. |
+| **`static` (local)** | Local al bloque / función | Permanente (toda la ejecución) | Conserva el estado interno de una variable local entre ejecuciones sucesivas sin exponer una variable global. |
+| **`static` (global)** | Privado al archivo `.c` actual | Permanente (toda la ejecución) | **Encapsulamiento modular:** oculta variables o rutinas auxiliares internas para que otros archivos `.c` no puedan acceder a ellas. |
 | **`extern`** | Global entre múltiples archivos `.c` | Permanente (toda la ejecución) | Declara que una variable global está definida en otro archivo fuente del proyecto. |
 
-### Ejemplo 1: Estado Persistente Local con `static`
+### Ejemplo: Estado Persistente Local con `static`
 
 ```c
 #include <stdio.h>
@@ -71,24 +78,6 @@ int main() {
 }
 ```
 
-### Ejemplo 2: Encapsulamiento Privado en un Módulo `.c`
-
-Complementando la separación entre interfaz (`.h`) e implementación (`.c`), el calificador `static` a nivel de archivo permite ocultar funciones auxiliares que no pertenecen al contrato público:
-
-```c
-// sensor.c
-#include "sensor.h"
-
-// Variable y función privadas: inaccesibles desde main.c u otros módulos
-static uint16_t ultima_calibracion = 1023;
-
-static uint16_t filtrar_ruido(uint16_t crudo) {
-    return (crudo > ultima_calibracion) ? ultima_calibracion : crudo;
-}
-
-// Función pública declarada en sensor.h
-uint16_t adc_a_milivoltios(uint16_t lectura_adc) {
-    uint16_t limpio = filtrar_ruido(lectura_adc);
-    return (uint16_t)((limpio * 5000UL) / ultima_calibracion);
-}
-```
+:::{tip} Conexión con el Diseño Modular (`.h` / `.c`)
+Cuando dividamos un proyecto en múltiples archivos fuente `.c` y cabeceras `.h` (en la sección de **Funciones y Modularización**), el modificador `static` aplicado a nivel de archivo será nuestra herramienta principal para mantener privadas las variables internas de un módulo, respetando el principio de **ocultamiento de información**.
+:::
