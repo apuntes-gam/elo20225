@@ -24,19 +24,18 @@ Cada subsección de este capítulo desarrolla una pieza clave para traducir un d
 
 ::::{grid} 1 1 2 2
 
-:::{card} **Fundamentos y Entorno de C**
-Origen histórico, características *bare-metal*, estándares ISO (`C99`–`C23`), configuración del entorno (**VS Code + GCC / PlatformIO**) y etapas del **ciclo de compilación** nativa y cruzada.
+:::{card} **Fundamentos, entorno de desarrollo y sitaxis base**
+Origen histórico, características *bare-metal*, estándares ISO (`C99`–`C23`), configuración del entorno (**VS Code + GCC / PlatformIO**) y etapas del **ciclo de compilación** nativa y cruzada. Estructura mínima de un programa, entrada/salida estándar (`printf`/`scanf`).
 
 * {ref}`4.1 Descripción<C-descripcion>`
 * {ref}`4.2 Entornos de desarrollo<C-IDE>`
 * {ref}`4.3 Ciclo de desarrollo<C-ciclo-desarrollo>`
+* {ref}`4.4 Primer programa <C-hola-mundo>`
 :::
 
-:::{card} **Sintaxis Base, Tipos y Control Imperativo**
-:link: C-hola-mundo
-Estructura mínima de un programa, entrada/salida estándar (`printf`/`scanf`), variables, tipos de ancho fijo (`<stdint.h>`), alcance (*scope*) y clases de almacenamiento (`static`, `auto`, `extern`), *casting*, operadores y estructuras de decisión y repetición (`if`, `switch`, `for`, `while`).
+:::{card} **Variables, Alcance, Tipos de datos y Control Imperativo**
+Variables, tipos de ancho fijo (`<stdint.h>`), alcance (*scope*) y clases de almacenamiento (`static`, `auto`, `extern`), *casting*, operadores y estructuras de decisión y repetición (`if`, `switch`, `for`, `while`).
 
-* {ref}`4.4 Primer programa <C-hola-mundo>`
 * {ref}`4.5 Variables y Constante <C-variables>`
 * {ref}`4.6 Ámbito de variables <C-scope>`
 * {ref}`4.7 Conversión de Tipos de Datos <C-casting>`
@@ -44,14 +43,12 @@ Estructura mínima de un programa, entrada/salida estándar (`printf`/`scanf`), 
 :::
 
 :::{card} **Modularización Procedural y Alcance**
-:link: C-funciones
 Traducción de contratos de diseño a funciones y archivos `.h`/`.c`, paso de parámetros por valor y por referencia, recursividad.
 
 * {ref}`4.9 Funciones <C-funciones>`
 :::
 
 :::{card} **Memoria, Punteros y Estructuras de Datos**
-:link: C-arreglos
 Arreglos contiguos, cadenas de caracteres (`'\0'`), mapas de memoria Von Neumann, aritmética y uso de **punteros**, y definición de tipos simbólicos mediante `enum` y `typedef`.
 
 * {ref}`4.10 Arreglos <C-arreglos>`
