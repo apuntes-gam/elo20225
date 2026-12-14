@@ -42,7 +42,7 @@ Variables, tipos de ancho fijo (`<stdint.h>`), alcance (*scope*) y clases de alm
 * {ref}`4.8 Control de flujo <C-control-flujo>`
 :::
 
-:::{card} **Modularización Procedural y Alcance**
+:::{card} **Modularización Procedural**
 Traducción de contratos de diseño a funciones y archivos `.h`/`.c`, paso de parámetros por valor y por referencia, recursividad.
 
 * {ref}`4.9 Funciones <C-funciones>`
