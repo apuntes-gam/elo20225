@@ -24,7 +24,7 @@ Cada subsección de este capítulo desarrolla una pieza clave para traducir un d
 
 ::::{grid} 1 1 2 2
 
-:::{card} **Fundamentos, entorno de desarrollo y sitaxis base**
+:::{card} **Fundamentos, entorno de desarrollo y sintaxis base**
 Origen histórico, características *bare-metal*, estándares ISO (`C99`–`C23`), configuración del entorno (**VS Code + GCC / PlatformIO**) y etapas del **ciclo de compilación** nativa y cruzada. Estructura mínima de un programa, entrada/salida estándar (`printf`/`scanf`).
 
 * {ref}`4.1 Descripción<C-descripcion>`
@@ -36,7 +36,7 @@ Origen histórico, características *bare-metal*, estándares ISO (`C99`–`C23`
 :::{card} **Variables, Alcance, Tipos de datos y Control Imperativo**
 Variables, tipos de ancho fijo (`<stdint.h>`), alcance (*scope*) y clases de almacenamiento (`static`, `auto`, `extern`), *casting*, operadores y estructuras de decisión y repetición (`if`, `switch`, `for`, `while`).
 
-* {ref}`4.5 Variables y Constante <C-variables>`
+* {ref}`4.5 Variables y Constantes <C-variables>`
 * {ref}`4.6 Ámbito de variables <C-scope>`
 * {ref}`4.7 Conversión de Tipos de Datos <C-casting>`
 * {ref}`4.8 Control de flujo <C-control-flujo>`
@@ -46,6 +46,7 @@ Variables, tipos de ancho fijo (`<stdint.h>`), alcance (*scope*) y clases de alm
 Traducción de contratos de diseño a funciones y archivos `.h`/`.c`, paso de parámetros por valor y por referencia, recursividad.
 
 * {ref}`4.9 Funciones <C-funciones>`
+* {ref}`4.10 Diseño Modular en C <C-diseno-modular>`
 :::
 
 :::{card} **Memoria, Punteros y Estructuras de Datos**

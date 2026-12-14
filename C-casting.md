@@ -1,6 +1,6 @@
 ---
 title: "Conversión de Tipos de Datos"
-short_title: "Conversión de tipos"
+short_title: "Conversión de tipos de datos"
 label: "C-casting"
 ---
 
