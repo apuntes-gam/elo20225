@@ -1,6 +1,7 @@
 ---
 title: "Enumeraciones"
 short_title: "Enumeraciones"
+label: "C-enums"
 ---
 
 Las enumeraciones reemplazan números mágicos por identificadores simbólicos enteros, mejorando la legibilidad y mantenibilidad del firmware. Por defecto, el primer elemento toma el valor `0` y cada siguiente incrementa en `1`.

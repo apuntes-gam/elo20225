@@ -1,6 +1,7 @@
 ---
 title: "Memoria y punteros"
 short_title: "Memoria y punteros"
+label: "C-memoria-punteros"
 ---
 
 # Organización de la Memoria y Mapas de Memoria

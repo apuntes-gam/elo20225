@@ -45,11 +45,19 @@ Estructura mínima de un programa, entrada/salida estándar (`printf`/`scanf`), 
 :::{card} **Modularización Procedural y Alcance**
 :link: C-funciones
 Traducción de contratos de diseño a funciones y archivos `.h`/`.c`, paso de parámetros por valor y por referencia, recursividad, alcance (*scope*) y clases de almacenamiento (`static`, `auto`, `extern`).
+
+* {ref}`4.8 Funciones <C-funciones>`
+* {ref}`4.9 Ámbito de variables <C-scope>`
 :::
 
 :::{card} **Memoria, Punteros y Estructuras de Datos**
 :link: C-arreglos
 Arreglos contiguos, cadenas de caracteres (`'\0'`), mapas de memoria Von Neumann, aritmética y uso de **punteros**, y definición de tipos simbólicos mediante `enum` y `typedef`.
+
+* {ref}`4.10 Arreglos <C-arreglos>`
+* {ref}`4.11 Memoria y punteros <C-memoria-punteros>`
+* {ref}`4.12 Enumeraciones <C-enums>`
+
 :::
 ::::
 

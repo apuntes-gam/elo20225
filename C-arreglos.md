@@ -1,6 +1,7 @@
 ---
 title: "Arreglos"
 short_title: "Arreglos"
+label: "C-arreglos"
 ---
 
 Un **arreglo** (*array*) es una estructura que almacena $N$ elementos homogéneos (todos del mismo tipo de dato) en posiciones **contiguas** de memoria, indexados desde `0` hasta `N - 1`.
