@@ -37,3 +37,17 @@ double voltajes[3] = {3.4, 4.8, 1.2};
 double* ptr_test = &voltajes[1]; // Apunta al segundo elemento (4.8)
 *ptr_test = 666.0;               // Equivalente a voltajes[1] = 666.0
 ```
+
+
+# Cierre Memoria y Punteros
+
+::::{tip} Ejercicios
+:class: dropdown
+:open: false
+
+:::{iframe} /C-cuestionario/cierre-punteros.html
+:width: 100%
+:class: iframe-auto
+:::
+
+::::

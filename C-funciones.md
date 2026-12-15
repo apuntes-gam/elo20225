@@ -4,7 +4,7 @@ short_title: "Funciones"
 label: "C-funciones"
 ---
 
-## Anatomía de una Función en C
+# Anatomía de una Función en C
 
 En el paradigma procedural, una **función** encapsula una subrutina con una responsabilidad única y bien definida: recibe datos de entrada (**parámetros**), ejecuta un procesamiento y opcionalmente entrega un resultado (**valor de retorno**). Si la función realiza una acción sin retornar ningún dato, su tipo de retorno se declara como `void` (procedimiento).
 
@@ -38,7 +38,7 @@ float resistencia_paralelo(float r1, float r2) {
 
 ---
 
-## Paso por Valor vs. Paso por Referencia
+# Paso por Valor vs. Paso por Referencia
 
 Al invocar una función existen dos mecanismos para comunicar datos entre el llamador (*caller*) y la función invocada (*callee*):
 
@@ -56,7 +56,7 @@ flowchart LR
 * **Paso por valor:** Es el comportamiento por defecto en C. Se copia el valor del argumento hacia una variable local del *callee*; cualquier cambio interno **no afecta** a la variable original en el llamador.
 * **Paso por referencia (mediante punteros):** Se entrega la dirección de memoria de la variable (`&var`) a un parámetro puntero (`tipo* ptr`), permitiendo modificar el dato original o retornar múltiples resultados desde una misma función (el manejo detallado de direcciones de memoria se profundiza en la sección **Memoria y punteros**).
 
-### Ejemplo Comparativo
+## Ejemplo Comparativo
 
 ```c
 #include <stdio.h>
@@ -97,3 +97,17 @@ void verificar_rango(const float* lectura, int* es_valido) {
 }
 ```
 :::
+
+
+# Cierre Funciones
+
+::::{tip} Ejercicios
+:class: dropdown
+:open: false
+
+:::{iframe} /C-cuestionario/cierre-funciones.html
+:width: 100%
+:class: iframe-auto
+:::
+
+::::

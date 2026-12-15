@@ -4,7 +4,7 @@ short_title: "Arreglos"
 label: "C-arreglos"
 ---
 
-## Definición y Disposición en Memoria
+# Arreglos
 
 Un **arreglo** (*array*) es una estructura de datos estática que almacena $N$ elementos homogéneos (todos del mismo tipo de dato) en posiciones **contiguas** de memoria RAM, indexados desde `0` hasta `N - 1`.
 
@@ -14,7 +14,7 @@ $$
 \text{Dirección}(A[i]) = \text{Dirección\_Base}(A) + i \times \text{sizeof}(\text{tipo})
 $$
 
-### Formas de Declaración e Inicialización
+## Formas de Declaración e Inicialización
 
 ```c
 #include <stdint.h>
@@ -90,37 +90,6 @@ int main(void) {
 El lenguaje C **no realiza** verificación automática de límites en tiempo de ejecución para los índices `[0, N - 1]`. Acceder o escribir en `lecturas_adc[6]` o `lecturas_adc[-1]` constituye **comportamiento indefinido (*undefined behavior*)**: en memoria física suele sobrescribir posiciones adyacentes de la RAM (corrompiendo otras variables locales o direcciones de retorno en el *stack*) o provocar un fallo crítico del sistema (`Segmentation fault` en sistemas operativos con memoria protegida).
 :::
 
-## Cadenas de Caracteres (*Strings* en C)
-
-En C **no existe** un tipo de dato primitivo `string`. Una cadena de texto se representa como un arreglo unidimensional de tipo `char` terminado obligatoriamente por el **carácter nulo `'\0'`** (código ASCII `0`), que indica a las funciones estándar dónde termina el texto en memoria:
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-int main(void) {
-    char msg[] = "Hola Mundo";
-    // En memoria: {'H','o','l','a',' ','M','u','n','d','o','\0'}
-
-    printf("Texto: %s\n", msg);
-    printf("Longitud visible (strlen): %zu caracteres\n", strlen(msg)); // 10
-    printf("Memoria ocupada (sizeof):  %zu bytes\n", sizeof(msg));      // 11 (incluye '\0')
-
-    // Formateo seguro de mensajes para telemetría Serial/UART con snprintf
-    char trama_uart[32];
-    int temp = 24;
-    snprintf(trama_uart, sizeof(trama_uart), "TEMP:%dC\n", temp);
-    printf("Trama lista para enviar: %s", trama_uart);
-
-    exit(EXIT_SUCCESS);
-}
-```
-
-:::{important} Funciones Seguras de `<string.h>`
-Al construir o copiar cadenas de texto en buffers de tamaño fijo (como tramas de comunicación UART o mensajes en pantallas OLED), prefiere `snprintf()` y `strncpy()` en lugar de `sprintf()` o `strcpy()`, garantizando siempre espacio para el terminador `'\0'`.
-:::
-
 ## Arreglos Bidimensionales (Matrices 2D)
 
 Un **arreglo bidimensional** organiza elementos homogéneos en una estructura tabular de **filas** y **columnas** (`tipo nombre[FILAS][COLUMNAS]`).
@@ -191,3 +160,61 @@ int main(void) {
     exit(EXIT_SUCCESS);
 }
 ```
+
+## Cierre Arreglos
+
+::::{tip} Ejercicios
+:class: dropdown
+:open: false
+
+:::{iframe} /C-cuestionario/cierre-arreglos.html
+:width: 100%
+:class: iframe-auto
+:::
+
+::::
+
+
+# Cadenas de Caracteres (*Strings* en C)
+
+En C **no existe** un tipo de dato primitivo `string`. Una cadena de texto se representa como un arreglo unidimensional de tipo `char` terminado obligatoriamente por el **carácter nulo `'\0'`** (código ASCII `0`), que indica a las funciones estándar dónde termina el texto en memoria:
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+    char msg[] = "Hola Mundo";
+    // En memoria: {'H','o','l','a',' ','M','u','n','d','o','\0'}
+
+    printf("Texto: %s\n", msg);
+    printf("Longitud visible (strlen): %zu caracteres\n", strlen(msg)); // 10
+    printf("Memoria ocupada (sizeof):  %zu bytes\n", sizeof(msg));      // 11 (incluye '\0')
+
+    // Formateo seguro de mensajes para telemetría Serial/UART con snprintf
+    char trama_uart[32];
+    int temp = 24;
+    snprintf(trama_uart, sizeof(trama_uart), "TEMP:%dC\n", temp);
+    printf("Trama lista para enviar: %s", trama_uart);
+
+    exit(EXIT_SUCCESS);
+}
+```
+
+:::{important} Funciones Seguras de `<string.h>`
+Al construir o copiar cadenas de texto en buffers de tamaño fijo (como tramas de comunicación UART o mensajes en pantallas OLED), prefiere `snprintf()` y `strncpy()` en lugar de `sprintf()` o `strcpy()`, garantizando siempre espacio para el terminador `'\0'`.
+:::
+
+## Cierre Cadenas de Caracteres (Strings)
+
+::::{tip} Ejercicios
+:class: dropdown
+:open: false
+
+:::{iframe} /C-cuestionario/cierre-cadenas.html
+:width: 100%
+:class: iframe-auto
+:::
+
+::::

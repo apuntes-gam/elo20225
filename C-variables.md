@@ -13,6 +13,20 @@ short_title: "Variables y Constantes"
 | **Constantes y macros** | `SCREAMING_SNAKE_CASE` | `SAMPLING_FREQ`, `MAX_BUFFER` |
 
 
+# Macros
+
+## Cierre Macros
+
+::::{tip} Ejercicios
+:class: dropdown
+:open: false
+
+:::{iframe} /C-cuestionario/cierre-macros.html
+:width: 100%
+:class: iframe-auto
+:::
+
+::::
 
 # Variables y Constantes
 
@@ -82,7 +96,7 @@ Explicación paso a paso
 :::
 
 
-# Unidades Binarias de Almacenamiento (IEC)
+## Unidades Binarias de Almacenamiento (IEC)
 
 $$
 1\text{ [byte]} \triangleq 8\text{ [bits]}, \quad
@@ -98,3 +112,18 @@ int32_t total = 0x8E3A5B;      // Ocupa 4 bytes consecutivos (00 8E 3A 5B)
 int16_t temperatura = 780;     // Ocupa 2 bytes consecutivos (03 0C)
 int64_t premio = 483729105672314589; // Ocupa 8 bytes consecutivos
 ```
+
+
+
+## Cierre de Variables
+
+::::{tip} Ejercicios
+:class: dropdown
+:open: false
+
+:::{iframe} /C-cuestionario/cierre-variables.html
+:width: 100%
+:class: iframe-auto
+:::
+
+::::

@@ -6,7 +6,8 @@
 const topicOrder = [
   "Entrada/Salida",
   "Macros",
-  "Variables y Ámbito",
+  "Variables",
+  "Ámbito",
   "Tipos de datos",
   "Operadores",
   "Condicionales (If-Else / Switch)",

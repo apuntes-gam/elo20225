@@ -4,7 +4,7 @@ short_title: "Ámbito de variables"
 label: "C-scope"
 ---
 
-## Ámbito (*Scope*) y Sombreado (*Shadowing*)
+# Ámbito (*Scope*) y Sombreado (*Shadowing*)
 
 Una vez que sabemos declarar variables y constantes en memoria, el siguiente paso es comprender **dónde son visibles** dentro del código fuente (**ámbito** o *scope*) y **durante cuánto tiempo permanecen reservadas en RAM** (**tiempo de vida** o *lifetime*).
 
@@ -44,7 +44,7 @@ En firmware embebido y software modular, evita usar variables globales mutables 
 
 ---
 
-## Clases de Almacenamiento (*Storage Classes*)
+# Clases de Almacenamiento (*Storage Classes*)
 
 Las clases de almacenamiento permiten controlar explícitamente tanto la visibilidad en el código como la persistencia en memoria RAM:
 
@@ -55,7 +55,7 @@ Las clases de almacenamiento permiten controlar explícitamente tanto la visibil
 | **`static` (global)** | Privado al archivo `.c` actual | Permanente (toda la ejecución) | **Encapsulamiento modular:** oculta variables o rutinas auxiliares internas para que otros archivos `.c` no puedan acceder a ellas. |
 | **`extern`** | Global entre múltiples archivos `.c` | Permanente (toda la ejecución) | Declara que una variable global está definida en otro archivo fuente del proyecto. |
 
-### Ejemplo: Estado Persistente Local con `static`
+## Ejemplo: Estado Persistente Local con `static`
 
 ```c
 #include <stdio.h>
@@ -81,3 +81,17 @@ int main() {
 :::{tip} Conexión con el Diseño Modular (`.h` / `.c`)
 Cuando dividamos un proyecto en múltiples archivos fuente `.c` y cabeceras `.h` (en la sección de **Funciones y Modularización**), el modificador `static` aplicado a nivel de archivo será nuestra herramienta principal para mantener privadas las variables internas de un módulo, respetando el principio de **ocultamiento de información**.
 :::
+
+
+# Cierre de Ámbitos de Variables
+
+::::{tip} Ejercicios
+:class: dropdown
+:open: false
+
+:::{iframe} /C-cuestionario/cierre-ambito.html
+:width: 100%
+:class: iframe-auto
+:::
+
+::::

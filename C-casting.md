@@ -4,7 +4,7 @@ short_title: "Conversión de tipos de datos"
 label: "C-casting"
 ---
 
-## Mecanismos de Conversión en C
+# Mecanismos de Conversión en C
 
 Al evaluar expresiones aritméticas o asignar valores entre variables de distinta naturaleza, el lenguaje C necesita que los operandos compartan un mismo tipo de dato en memoria. Esta transformación puede ocurrir de forma automática o controlada explícitamente por el programador:
 
@@ -39,7 +39,7 @@ float div2 = (float)num / den;   // Casting explícito -> 2.500000
 
 ---
 
-## Riesgos de Pérdida de Datos en Sistemas Embebidos
+# Riesgos de Pérdida de Datos en Sistemas Embebidos
 
 :::{warning} Truncamiento, Desbordamiento (*Overflow*) y Signo
 Cuando se convierte un tipo de mayor capacidad hacia uno más estrecho (por ejemplo, de `uint16_t` a `uint8_t` al procesar lecturas de un conversor ADC), se descartan los bits más significativos. Asimismo, mezclar tipos con signo (`signed`) y sin signo (`unsigned`) puede alterar el resultado de comparaciones lógicas:
@@ -61,3 +61,16 @@ int main() {
 }
 ```
 :::
+
+# Cierre de Conversión de Tipos de Datos
+
+::::{tip} Ejercicios
+:class: dropdown
+:open: false
+
+:::{iframe} /C-cuestionario/cierre-tipos-datos.html
+:width: 100%
+:class: iframe-auto
+:::
+
+::::

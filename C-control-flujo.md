@@ -4,13 +4,13 @@ short_title: "Control de flujo"
 label: "C-control-flujo"
 ---
 
-# Estructuras Condicionales (`if`, `else if`, `else`)
+# Control de flujo
 
-## Fundamentos Teóricos
+## Condicionales: `if`, `else if`, `else`
 
 Las estructuras condicionales permiten que el programa tome decisiones y ejecute distintos bloques de instrucciones dependiendo de si una condición lógica se cumple (distinta de cero) o no (igual a cero).
 
-## Ejemplo: Sistema de Alerta de Temperatura
+### Ejemplo: Sistema de Alerta de Temperatura
 
 ```c
 #include <stdio.h>
@@ -35,20 +35,19 @@ int main() {
 }
 ```
 
-### Explicación paso a paso
+:::{note} Explicación paso a paso
 1. El programa evalúa las condiciones de arriba hacia abajo.
 2. En cuanto encuentra la **primera condición verdadera**, ejecuta su bloque `{ ... }` y salta automáticamente al final de toda la estructura `if-else`, ignorando las ramas restantes.
 3. El bloque `else` final actúa como caso por defecto si ninguna condición anterior fue verdadera.
+:::
 
 ---
 
-# Selección Múltiple (`switch`)
-
-## Fundamentos Teóricos
+## Selección Múltiple (`switch`)
 
 La sentencia `switch` evalúa una expresión entera o de tipo carácter (`int` o `char`) y salta directamente a la etiqueta `case` que coincida con su valor. Resulta mucho más legible que múltiples `if-else if` cuando se construyen menús de opciones o máquinas de estado.
 
-## Ejemplo: Menú de Control de un Actuador
+### Ejemplo: Menú de Control de un Actuador
 
 ```c
 #include <stdio.h>
@@ -81,15 +80,29 @@ int main() {
 }
 ```
 
-### Explicación paso a paso
+:::{note} Explicación paso a paso
 * `break;`: Es indispensable al final de cada caso para salir del `switch`. Si se omite, ocurre el efecto *fall-through* y se ejecutarán también las instrucciones de los casos inferiores (lo cual aprovechamos intencionalmente para agrupar `'A'` mayúscula y `'a'` minúscula).
 * `default:`: Se ejecuta si el valor de `comando` no coincide con ningún `case`.
+:::
+
+---
+
+## Cierre Estructuras Condicionales
+
+::::{tip} Ejercicios
+:class: dropdown
+:open: false
+
+:::{iframe} /C-cuestionario/cierre-condicionales.html
+:width: 100%
+:class: iframe-auto
+:::
+
+::::
 
 ---
 
 # Bucles y Ciclos Repetitivos (`while`, `do-while`, `for`)
-
-## Fundamentos Teóricos
 
 Los bucles permiten repetir un bloque de código múltiples veces sin duplicar instrucciones:
 
@@ -150,7 +163,20 @@ int main() {
 :::
 ::::
 
-### Explicación paso a paso
+:::{note} Explicación paso a paso
 * En el bucle `for`, `int i = 1` se ejecuta una única vez al inicio; luego se verifica `i <= 10`, se ejecuta el cuerpo y finalmente se ejecuta `i++` antes de la siguiente vuelta.
 * En el bucle `do-while`, observa que lleva un punto y coma (`;`) al final de `while (voltaje <= 0);`.
-* 
+:::
+
+## Cierre Ciclos Repetitivos
+
+::::{tip} Ejercicios
+:class: dropdown
+:open: false
+
+:::{iframe} /C-cuestionario/cierre-bucles.html
+:width: 100%
+:class: iframe-auto
+:::
+
+::::

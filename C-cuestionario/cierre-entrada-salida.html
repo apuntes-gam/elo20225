@@ -338,7 +338,6 @@
     .c-yellow { color: var(--syn-yellow); }
   </style>
 </head>
-    
 <body>
   <h1>Autoevaluación: Entrada/Salida</h1>
   <p class="tagline">ELO20225 &bull; 4.4 Primer programa</p>
@@ -656,20 +655,5 @@
 
     applyFilter();
   </script>
-
-    <script>
-  function enviarAltura() {
-    // Calcula la altura real del contenido sin márgenes sobrantes
-    const altura = document.documentElement.scrollHeight;
-    window.parent.postMessage({
-      tipo: 'ajustar-iframe',
-      altura: altura
-    }, '*');
-  }
-
-  // Envía la altura al cargar y cada vez que cambie el tamaño del contenido (ej. al responder)
-  window.addEventListener('load', enviarAltura);
-  new ResizeObserver(enviarAltura).observe(document.body);
-</script>
 </body>
 </html>

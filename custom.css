@@ -38,7 +38,8 @@ figure svg[id^="mermaid-"] {
 
 .iframe-auto iframe {
   width: 100%;
-  border: none;
+  height: 800px;
+  border: 1px;
   overflow: hidden;
   display: block;
 }

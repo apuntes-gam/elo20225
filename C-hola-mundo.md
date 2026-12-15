@@ -37,6 +37,21 @@ int main() {
 
 ---
 
+## Cierre Primeros Pasos
+
+::::{tip} Ejercicios
+:class: dropdown
+:open: false
+
+:::{iframe} /C-cuestionario/cierre-entrada-salida.html
+:width: 100%
+:class: iframe-auto
+:::
+
+::::
+
+---
+
 # Operadores en C
 
 ## Fundamentos Teóricos
@@ -84,9 +99,16 @@ int main() {
 * El operador módulo `%` solo funciona con números enteros y es muy útil para verificar paridad (`n % 2 == 0`) o ciclos periódicos.
 
 
-## Ejercicios de Autoevaluación
+## Cierre Operadores en C
 
-:::{iframe} /C-cuestionario/cierre-entrada-salida.html
+::::{tip} Ejercicios
+:class: dropdown
+:open: false
+
+:::{iframe} /C-cuestionario/cierre-operadores.html
 :width: 100%
-:class: iframe-auto rounded-lg
+:class: iframe-auto
 :::
+
+::::
+
