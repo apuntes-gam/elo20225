@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicios de Cierre: Entrada/Salida — ELO20225</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --myst-bg: #ffffff;
+      --myst-surface: #f8fafc;
+      --myst-surface-hover: #f1f5f9;
+      --myst-border: #cbd5e1;
+      --myst-border-subtle: #e2e8f0;
+      --myst-text: #0f172a;
+      --myst-text-muted: #475569;
+      --myst-primary: #1d4ed8;
+      --myst-primary-hover: #1e40af;
+      --myst-primary-soft: #eff6ff;
+      --myst-accent-red: #dc2626;
+      --myst-easy-fg: #15803d;
+      --myst-easy-bg: #f0fdf4;
+      --myst-easy-border: #86efac;
+      --myst-med-fg: #b45309;
+      --myst-med-bg: #fffbeb;
+      --myst-med-border: #fcd34d;
+      --myst-hard-fg: #b91c1c;
+      --myst-hard-bg: #fef2f2;
+      --myst-hard-border: #fca5a5;
+      --myst-practice-fg: #0369a1;
+      --myst-practice-bg: #f0f9ff;
+      --myst-practice-border: #7dd3fc;
+      --myst-correct-bg: #dcfce7;
+      --myst-correct-border: #16a34a;
+      --myst-correct-text: #14532d;
+      --myst-wrong-bg: #fee2e2;
+      --myst-wrong-border: #dc2626;
+      --myst-wrong-text: #7f1d1d;
+      --code-bg: #f8fafc;
+      --code-text: #1e293b;
+      --syn-purple: #7c3aed;
+      --syn-green: #15803d;
+      --syn-blue: #0284c7;
+      --syn-yellow: #b45309;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --myst-bg: #0f172a;
+        --myst-surface: #1e293b;
+        --myst-surface-hover: #334155;
+        --myst-border: #475569;
+        --myst-border-subtle: #334155;
+        --myst-text: #f1f5f9;
+        --myst-text-muted: #94a3b8;
+        --myst-primary: #38bdf8;
+        --myst-primary-hover: #0ea5e9;
+        --myst-primary-soft: #1e293b;
+        --myst-accent-red: #f87171;
+        --myst-easy-fg: #4ade80;
+        --myst-easy-bg: rgba(22, 163, 74, 0.15);
+        --myst-easy-border: #22c55e;
+        --myst-med-fg: #fbbf24;
+        --myst-med-bg: rgba(217, 119, 6, 0.15);
+        --myst-med-border: #f59e0b;
+        --myst-hard-fg: #f87171;
+        --myst-hard-bg: rgba(220, 38, 38, 0.15);
+        --myst-hard-border: #ef4444;
+        --myst-practice-fg: #38bdf8;
+        --myst-practice-bg: rgba(2, 132, 199, 0.15);
+        --myst-practice-border: #0ea5e9;
+        --myst-correct-bg: rgba(22, 163, 74, 0.25);
+        --myst-correct-border: #22c55e;
+        --myst-correct-text: #dcfce7;
+        --myst-wrong-bg: rgba(220, 38, 38, 0.25);
+        --myst-wrong-border: #ef4444;
+        --myst-wrong-text: #fee2e2;
+        --code-bg: #1e293b;
+        --code-text: #e2e8f0;
+        --syn-purple: #c084fc;
+        --syn-green: #4ade80;
+        --syn-blue: #38bdf8;
+        --syn-yellow: #fbbf24;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--myst-bg);
+      color: var(--myst-text);
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 14px 14px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    h1 {
+      color: var(--myst-text);
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: inline-block;
+      border-bottom: 3px solid var(--myst-primary);
+      padding-bottom: 2px;
+    }
+
+    .tagline {
+      color: var(--myst-text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+
+    /* Filtro de Tema / Nivel */
+    #filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    #filters select {
+      flex: 1;
+      max-width: 240px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      background-color: var(--myst-surface);
+      color: var(--myst-text);
+      border: 1px solid var(--myst-border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #filters select:hover {
+      border-color: var(--myst-primary);
+    }
+
+    #filters select:focus {
+      outline: none;
+      border-color: var(--myst-primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    #counter {
+      color: var(--myst-text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      margin: 18px 0 8px;
+    }
+
+    /* Insignias de Tema y Nivel (estilo admonitions / pills de MyST) */
+    #badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1.5px solid;
+    }
+
+    .topic {
+      color: var(--myst-primary);
+      background-color: var(--myst-primary-soft);
+      border-color: var(--myst-primary);
+    }
+    .practice {
+      color: var(--myst-practice-fg);
+      background-color: var(--myst-practice-bg);
+      border-color: var(--myst-practice-border);
+    }
+    .Fácil {
+      color: var(--myst-easy-fg);
+      background-color: var(--myst-easy-bg);
+      border-color: var(--myst-easy-border);
+    }
+    .Medio {
+      color: var(--myst-med-fg);
+      background-color: var(--myst-med-bg);
+      border-color: var(--myst-med-border);
+    }
+    .Difícil {
+      color: var(--myst-hard-fg);
+      background-color: var(--myst-hard-bg);
+      border-color: var(--myst-hard-border);
+    }
+
+    #question {
+      font-size: 21px;
+      font-weight: 700;
+      margin: 16px 0 12px;
+      color: var(--myst-text);
+    }
+
+    /* Bloque de código estilo MyST book-theme */
+    pre {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--myst-border-subtle);
+      border-left: 4px solid var(--myst-primary);
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-size: 14.5px;
+      text-align: left;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-weight: 600;
+      line-height: 1.55;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    #options button {
+      display: block;
+      width: 100%;
+      margin: 9px 0;
+      padding: 12px 15px;
+      font-size: 15.5px;
+      font-weight: 600;
+      text-align: left;
+      border: 1px solid var(--myst-border);
+      border-radius: 6px;
+      background-color: var(--myst-surface);
+      color: var(--myst-text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    #options button:hover {
+      border-color: var(--myst-primary);
+      background-color: var(--myst-primary-soft);
+    }
+
+    #options button.opt-correct {
+      background-color: var(--myst-correct-bg);
+      border-color: var(--myst-correct-border);
+      color: var(--myst-correct-text);
+    }
+
+    #options button.opt-wrong {
+      background-color: var(--myst-wrong-bg);
+      border-color: var(--myst-wrong-border);
+      color: var(--myst-wrong-text);
+    }
+
+    #result {
+      line-height: 1.55;
+      font-size: 15px;
+      margin: 14px 0;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background-color: var(--myst-surface);
+      border: 1px solid var(--myst-border-subtle);
+      color: var(--myst-text);
+    }
+
+    #result:empty {
+      display: none;
+    }
+
+    .bigBtn {
+      padding: 10px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid var(--myst-primary);
+      border-radius: 6px;
+      background-color: var(--myst-primary);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .bigBtn:hover:not(:disabled) {
+      background-color: var(--myst-primary-hover);
+      border-color: var(--myst-primary-hover);
+    }
+
+    .red {
+      color: var(--myst-primary);
+      font-weight: 700;
+    }
+
+    /* Botones Anterior / Siguiente */
+    #navRow {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .navBtn { flex: 1; }
+    #backBtn {
+      background-color: var(--myst-surface);
+      color: var(--myst-text);
+      border: 1px solid var(--myst-border);
+    }
+    #backBtn:hover:not(:disabled) {
+      background-color: var(--myst-surface-hover);
+      border-color: var(--myst-primary);
+    }
+    .navBtn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    #resetBtn {
+      background-color: transparent;
+      color: var(--myst-text-muted);
+      border: 1px solid var(--myst-border);
+      font-size: 13.5px;
+      padding: 8px 16px;
+    }
+    #resetBtn:hover {
+      background-color: var(--myst-surface-hover);
+      color: var(--myst-text);
+      border-color: var(--myst-border);
+    }
+
+    #scoreLine {
+      color: var(--myst-text-muted);
+      font-size: 14px;
+      margin: 14px 0 10px;
+    }
+    #scoreLine b {
+      color: var(--myst-text);
+    }
+
+    /* Colores de sintaxis estilo MyST / Jupyter */
+    .c-purple { color: var(--syn-purple); }
+    .c-green  { color: var(--syn-green); }
+    .c-blue   { color: var(--syn-blue); }
+    .c-yellow { color: var(--syn-yellow); }
+  </style>
+</head>
+    
+<body>
+  <h1>Autoevaluación: Entrada/Salida</h1>
+  <p class="tagline">ELO20225 &bull; 4.4 Primer programa</p>
+
+  <div id="filters">
+    <select id="levelSel" onchange="applyFilter()">
+      <option value="All">Mezcla equilibrada (8 ejercicios)</option>
+      <option value="Fácil">Solo nivel Fácil (8)</option>
+      <option value="Medio">Solo nivel Medio (8)</option>
+      <option value="Difícil">Solo nivel Difícil (8)</option>
+    </select>
+    <button class="bigBtn" style="padding: 8px 14px; font-size: 13.5px;" onclick="restart()">Nueva ronda ↻</button>
+  </div>
+
+  <p id="counter"></p>
+  <div id="badges"></div>
+  <h3 id="question"></h3>
+  <pre id="code"></pre>
+  <div id="options"></div>
+
+  <p id="result"></p>
+  <div id="navRow">
+    <button id="backBtn" class="bigBtn navBtn" onclick="prevQuestion()">⬅ Anterior</button>
+    <button id="nextBtn" class="bigBtn navBtn" onclick="nextQuestion()">Siguiente ➜</button>
+  </div>
+  <button id="restartBtn" class="bigBtn" onclick="restart()">Intentar otra ronda de 8 ↻</button>
+  <p id="scoreLine">Puntaje: <b id="score">0</b> &nbsp;|&nbsp; Respondidas: <b id="attempted">0</b> / <b id="total">0</b></p>
+  <button id="resetBtn" class="bigBtn" onclick="resetProgress()">Reiniciar esta ronda ↻</button>
+
+  <!-- Carga únicamente la configuración y el archivo de este tópico -->
+  <script src="config-temas.js"></script>
+  <script src="preguntas-entrada-salida.js"></script>
+  <script>
+
+    // Resaltado de sintaxis en colores
+    function highlight(code) {
+      const pattern = /(#\s*(?:include|define))|(<[\w.]+>)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(int|char|float|double|void|return|exit|for|while|do|if|else|sizeof|long|short|unsigned|signed|const|static|struct|break|continue|switch|case|default)\b|\b([A-Za-z_]\w*)(?=\s*\()|\b(\d+(?:\.\d+)?)\b/g;
+      let html = "";
+      let last = 0;
+      let m;
+      while ((m = pattern.exec(code)) !== null) {
+        html += escapeHtml(code.slice(last, m.index));
+        let cls = "";
+        if (m[1]) cls = "c-purple";       // #include, #define
+        else if (m[2]) cls = "c-green";   // <stdio.h>
+        else if (m[3]) cls = "c-green";   // "cadenas" y 'c'
+        else if (m[4]) cls = "c-blue";    // int, char, return...
+        else if (m[5]) cls = "c-yellow";  // main, printf...
+        else if (m[6]) cls = "c-purple";  // números
+        html += "<span class='" + cls + "'>" + escapeHtml(m[0]) + "</span>";
+        last = pattern.lastIndex;
+      }
+      html += escapeHtml(code.slice(last));
+      return html;
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // Resalta en rojo la última palabra del encabezado: "¿Cuál es la salida?" -> salida? en rojo
+    function headingHtml(text) {
+      const words = text.split(" ");
+      const lastWord = words.pop();
+      return escapeHtml(words.join(" ")) + " <span class='red'>" + escapeHtml(lastWord) + "</span>";
+    }
+
+    const letters = ["A", "B", "C", "D"];
+
+    // ---------- Guardado de progreso (en el navegador del estudiante) ----------
+    // La clave de cada pregunta se genera a partir de su código + opciones,
+    // así agregar nuevas preguntas arriba no desordena respuestas previas.
+    function makeKey(q) {
+      const s = q.code + "|" + q.options.join("|");
+      let h = 0;
+      for (let i = 0; i < s.length; i++) {
+        h = (h * 31 + s.charCodeAt(i)) | 0;
+      }
+      return "q" + (h >>> 0).toString(36);
+    }
+    const keys = questions.map(makeKey);
+
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem("cquiz-progress-es")) || {};
+    } catch (e) {
+      saved = {};
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem("cquiz-progress-es", JSON.stringify(saved));
+      } catch (e) { }
+    }
+
+    // Respuesta elegida por el usuario en la pregunta idx (null = aún sin responder)
+    function getAnswer(idx) {
+      const a = saved[keys[idx]];
+      return (typeof a === "number") ? a : null;
+    }
+
+    // ---------- Configuración del Mini-Cuestionario de Cierre ----------
+    const TEMA_ACTUAL = 'Entrada/Salida';
+    const CANTIDAD_CIERRE = 8; // Cantidad de preguntas seleccionadas de las 50 originales
+
+    let list = [];   // índices de preguntas seleccionadas para esta sesión
+    let pos = 0;     // posición actual dentro de list
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+    }
+
+    // Selecciona un subconjunto equilibrado (Fácil / Medio / Difícil) o filtrado por nivel
+    function seleccionarSubconjunto(nivelSeleccionado) {
+      const facil = [], medio = [], dificil = [], todosNivel = [];
+      for (let i = 0; i < questions.length; i++) {
+        const q = questions[i];
+        if (q.topic !== TEMA_ACTUAL) continue;
+        if (nivelSeleccionado !== "All") {
+          if (q.level === nivelSeleccionado) todosNivel.push(i);
+        } else {
+          if (q.level === "Fácil") facil.push(i);
+          else if (q.level === "Medio") medio.push(i);
+          else if (q.level === "Difícil") dificil.push(i);
+        }
+      }
+
+      if (nivelSeleccionado !== "All") {
+        shuffleArray(todosNivel);
+        return todosNivel.slice(0, CANTIDAD_CIERRE);
+      }
+
+      // Mezcla balanceada: ~3 Fácil, ~3 Medio, ~2 Difícil (total 8 de 50)
+      shuffleArray(facil);
+      shuffleArray(medio);
+      shuffleArray(dificil);
+
+      const seleccion = [
+        ...facil.slice(0, 3),
+        ...medio.slice(0, 3),
+        ...dificil.slice(0, 2)
+      ];
+
+      // Si algún nivel tuviera menos preguntas, completar hasta CANTIDAD_CIERRE
+      if (seleccion.length < CANTIDAD_CIERRE) {
+        const restantes = [...facil.slice(3), ...medio.slice(3), ...dificil.slice(2)];
+        shuffleArray(restantes);
+        seleccion.push(...restantes.slice(0, CANTIDAD_CIERRE - seleccion.length));
+      }
+
+      shuffleArray(seleccion);
+      return seleccion;
+    }
+
+    function applyFilter() {
+      const l = document.getElementById("levelSel").value;
+      list = seleccionarSubconjunto(l);
+      pos = 0;
+      showQuestion();
+    }
+
+    function getScore() {
+      let s = 0;
+      for (const idx of list) {
+        if (getAnswer(idx) === questions[idx].answer) s++;
+      }
+      return s;
+    }
+
+    function getAttempted() {
+      let a = 0;
+      for (const idx of list) {
+        if (getAnswer(idx) !== null) a++;
+      }
+      return a;
+    }
+
+    function updateScore() {
+      document.getElementById("score").innerText = getScore();
+      document.getElementById("attempted").innerText = getAttempted();
+      document.getElementById("total").innerText = list.length;
+    }
+
+    function showQuestion() {
+      document.getElementById("restartBtn").style.display = "none";
+
+      if (list.length === 0) {
+        document.getElementById("counter").innerText = "";
+        document.getElementById("badges").innerHTML = "";
+        document.getElementById("question").innerText = "No hay preguntas disponibles para este nivel.";
+        document.getElementById("code").style.display = "none";
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("result").innerText = "Prueba seleccionando otro nivel de dificultad.";
+        document.getElementById("navRow").style.display = "none";
+        updateScore();
+        return;
+      }
+
+      const idx = list[pos];
+      const q = questions[idx];
+
+      document.getElementById("counter").innerText =
+        "Ejercicio " + (pos + 1) + " de " + list.length + " (selección aleatoria)";
+      document.getElementById("badges").innerHTML =
+        "<span class='badge topic'>" + escapeHtml(q.topic) + "</span>" +
+        "<span class='badge " + q.level + "'>" + q.level + "</span>" +
+        (q.practice ? "<span class='badge practice'>Práctica</span>" : "");
+      document.getElementById("question").innerHTML =
+        headingHtml(q.heading || "¿Cuál es la salida?");
+      document.getElementById("code").style.display = "block";
+      document.getElementById("code").innerHTML = highlight(q.code.trim());
+
+      const box = document.getElementById("options");
+      box.innerHTML = "";
+      for (let i = 0; i < q.options.length; i++) {
+        const btn = document.createElement("button");
+        btn.innerHTML = "<span class='red'>" + letters[i] + "</span> &nbsp; " + escapeHtml(q.options[i]);
+        btn.onclick = function () { check(i); };
+        box.appendChild(btn);
+      }
+      document.getElementById("result").innerText = "";
+
+      if (getAnswer(idx) !== null) {
+        showAnswer(getAnswer(idx));
+      }
+
+      document.getElementById("navRow").style.display = "flex";
+      document.getElementById("backBtn").disabled = (pos === 0);
+      document.getElementById("nextBtn").innerText =
+        (pos === list.length - 1) ? "Finalizar 🏁" : "Siguiente ➜";
+      updateScore();
+    }
+
+    function check(i) {
+      const idx = list[pos];
+      if (getAnswer(idx) !== null) return;
+      saved[keys[idx]] = i;
+      saveProgress();
+      showAnswer(i);
+      updateScore();
+    }
+
+    function showAnswer(i) {
+      const q = questions[list[pos]];
+      const box = document.getElementById("options");
+      const btn = box.children[i];
+      const right = box.children[q.answer];
+
+      btn.querySelector("span").style.color = "inherit";
+      right.querySelector("span").style.color = "inherit";
+
+      if (i === q.answer) {
+        btn.classList.add("opt-correct");
+        document.getElementById("result").innerText = "¡Correcto! 🎉 " + q.explanation;
+      } else {
+        btn.classList.add("opt-wrong");
+        right.classList.add("opt-correct");
+        document.getElementById("result").innerText =
+          "¡Incorrecto! La respuesta correcta es " + letters[q.answer] + ". " + q.explanation;
+      }
+    }
+
+    function nextQuestion() {
+      if (pos < list.length - 1) {
+        pos++;
+        showQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function prevQuestion() {
+      if (pos > 0) {
+        pos--;
+        showQuestion();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById("counter").innerText = "";
+      document.getElementById("badges").innerHTML = "";
+      document.getElementById("question").innerText = "¡Autoevaluación completada! 🎉";
+      document.getElementById("code").style.display = "none";
+      document.getElementById("options").innerHTML = "";
+      document.getElementById("result").innerText =
+        "Tu puntaje: " + getScore() + " / " + list.length +
+        "  (respondidas " + getAttempted() + ")";
+      document.getElementById("navRow").style.display = "none";
+      document.getElementById("restartBtn").style.display = "inline-block";
+      updateScore();
+    }
+
+    // Genera un nuevo set aleatorio de 8 preguntas limpiando sus respuestas previas
+    function restart() {
+      for (const idx of list) {
+        delete saved[keys[idx]];
+      }
+      saveProgress();
+      applyFilter();
+    }
+
+    function resetProgress() {
+      for (const idx of list) {
+        delete saved[keys[idx]];
+      }
+      saveProgress();
+      pos = 0;
+      showQuestion();
+    }
+
+    applyFilter();
+  </script>
+
+    <script>
+  function enviarAltura() {
+    // Calcula la altura real del contenido sin márgenes sobrantes
+    const altura = document.documentElement.scrollHeight;
+    window.parent.postMessage({
+      tipo: 'ajustar-iframe',
+      altura: altura
+    }, '*');
+  }
+
+  // Envía la altura al cargar y cada vez que cambie el tamaño del contenido (ej. al responder)
+  window.addEventListener('load', enviarAltura);
+  new ResizeObserver(enviarAltura).observe(document.body);
+</script>
+</body>
+</html>

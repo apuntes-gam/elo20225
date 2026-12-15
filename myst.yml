@@ -53,6 +53,8 @@ project:
     - format: pdf
   bibliography:
     - references.bib
+  static_files:
+    - ./C-cuestionario
   #references:
     #docs: http://localhost/docs
     
@@ -70,6 +72,8 @@ site:
     primary_sidebar_header: ""
     primary_sidebar_footer: ""
   options:
+    scripts:
+      - resize-iframe.js
     style: custom.css
     execute:
       execute_notebooks: "force"

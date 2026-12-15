@@ -29,3 +29,16 @@ figure svg[id^="mermaid-"] {
   margin-left: auto !important;
   margin-right: auto !important;
 }
+
+.iframe-cuestionario iframe {
+  height: 800px;
+  border: none;
+  border-radius: 0.5rem;
+}
+
+.iframe-auto iframe {
+  width: 100%;
+  border: none;
+  overflow: hidden;
+  display: block;
+}

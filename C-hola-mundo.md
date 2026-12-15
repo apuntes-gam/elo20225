@@ -82,4 +82,11 @@ int main() {
 ### Explicación paso a paso
 * Cuando ambos operandos de `/` son enteros (`int`), C realiza una **división entera** truncando la parte decimal (`17 / 5 = 3`).
 * El operador módulo `%` solo funciona con números enteros y es muy útil para verificar paridad (`n % 2 == 0`) o ciclos periódicos.
-* 
+
+
+## Ejercicios de Autoevaluación
+
+:::{iframe} /C-cuestionario/cierre-entrada-salida.html
+:width: 100%
+:class: iframe-auto rounded-lg
+:::
