@@ -10,7 +10,9 @@ Un **arreglo** (*array*) es una estructura de datos estática que almacena $N$ e
 
 Debido a esta contigüidad física en la memoria Von Neumann, el procesador puede calcular la dirección exacta de cualquier elemento `i` en tiempo constante $O(1)$ mediante la relación:
 
-$$\text{Dirección}(A[i]) = \text{Dirección\_Base}(A) + i \times \text{sizeof}(\text{tipo})$$
+$$
+\text{Dirección}(A[i]) = \text{Dirección\_Base}(A) + i \times \text{sizeof}(\text{tipo})
+$$
 
 ### Formas de Declaración e Inicialización
 
@@ -37,10 +39,9 @@ Para evitar números mágicos al recorrer un arreglo local, calcula su cantidad 
 int datos[] = {10, 20, 30, 40, 50};
 size_t longitud = sizeof(datos) / sizeof(datos[0]); // 20 / 4 = 5 elementos
 ```
+
 *(Nota: Esta expresión solo funciona en el mismo ámbito donde se declaró el arreglo; dentro de una función que recibe el arreglo como parámetro, `sizeof` devolverá el tamaño del puntero).*
 :::
-
----
 
 ## Recorrido y Procesamiento de Arreglos 1D
 
@@ -50,6 +51,7 @@ En ingeniería electrónica, los arreglos unidimensionales se utilizan constante
 
 ```c
 #include <stdio.h>
+#include <stdlib.h>
 #include <stdint.h>
 
 #define NUM_MUESTRAS 6
@@ -77,18 +79,16 @@ int main(void) {
     uint16_t lecturas_adc[NUM_MUESTRAS] = {498, 512, 530, 505, 519, 510};
 
     float promedio = calcular_promedio(lecturas_adc, NUM_MUESTRAS);
-    uint16_t pico = encontrar_maximo(lecturas_adc, NUM_MUESTRAS);
+    uint16_t valor_max = encontrar_maximo(lecturas_adc, NUM_MUESTRAS);
 
-    printf("Promedio ADC: %.2f | Valor pico: %u\n", promedio, pico);
-    return 0;
+    printf("Promedio ADC: %.2f | Valor máximo: %u\n", promedio, valor_max);
+    exit(EXIT_SUCCESS);
 }
 ```
 
 :::{warning} Acceso Fuera de Rango (*Buffer Overflow*)
-El lenguaje C **no verifica** en tiempo de ejecución si un índice está dentro de los límites `[0, N - 1]`. Escribir en `lecturas_adc[6]` o `lecturas_adc[-1]` sobrescribe posiciones adyacentes de la memoria RAM, provocando corrupción silenciosa de variables o fallos críticos del sistema.
+El lenguaje C **no realiza** verificación automática de límites en tiempo de ejecución para los índices `[0, N - 1]`. Acceder o escribir en `lecturas_adc[6]` o `lecturas_adc[-1]` constituye **comportamiento indefinido (*undefined behavior*)**: en memoria física suele sobrescribir posiciones adyacentes de la RAM (corrompiendo otras variables locales o direcciones de retorno en el *stack*) o provocar un fallo crítico del sistema (`Segmentation fault` en sistemas operativos con memoria protegida).
 :::
-
----
 
 ## Cadenas de Caracteres (*Strings* en C)
 
@@ -96,6 +96,7 @@ En C **no existe** un tipo de dato primitivo `string`. Una cadena de texto se re
 
 ```c
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 int main(void) {
@@ -112,15 +113,13 @@ int main(void) {
     snprintf(trama_uart, sizeof(trama_uart), "TEMP:%dC\n", temp);
     printf("Trama lista para enviar: %s", trama_uart);
 
-    return 0;
+    exit(EXIT_SUCCESS);
 }
 ```
 
 :::{important} Funciones Seguras de `<string.h>`
 Al construir o copiar cadenas de texto en buffers de tamaño fijo (como tramas de comunicación UART o mensajes en pantallas OLED), prefiere `snprintf()` y `strncpy()` en lugar de `sprintf()` o `strcpy()`, garantizando siempre espacio para el terminador `'\0'`.
 :::
-
----
 
 ## Arreglos Bidimensionales (Matrices 2D)
 
@@ -134,6 +133,7 @@ Supongamos un sistema que registra **3 sensores de temperatura** durante **4 ins
 
 ```c
 #include <stdio.h>
+#include <stdlib.h>
 
 #define SENSORES 3
 #define TOMAS 4
@@ -155,7 +155,7 @@ int main(void) {
         printf("Sensor %d -> Temperatura media: %.2f C\n", s, suma / TOMAS);
     }
 
-    return 0;
+    exit(EXIT_SUCCESS);
 }
 ```
 
@@ -165,6 +165,7 @@ En sistemas embebidos (como la matriz LED integrada de `8 × 12` de un **Arduino
 
 ```c
 #include <stdio.h>
+#include <stdlib.h>
 #include <stdint.h>
 
 #define FILAS 5
@@ -187,6 +188,6 @@ int main(void) {
         printf("\n");
     }
 
-    return 0;
+    exit(EXIT_SUCCESS);
 }
 ```
