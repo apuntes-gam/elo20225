@@ -70,42 +70,28 @@ Dependiendo de la arquitectura donde se compila y dónde se ejecuta el binario, 
 
 ---
 
-## Laboratorio Interactivo: Experimentando con el Ciclo de Compilación
+## Ciclo de Compilación simplificado on-line
 
 En el siguiente entorno interactivo puedes modificar el código fuente en C, alterar los límites o el paso del ciclo `for`, y observar tanto la **salida en consola** como la recompilación en tiempo real mediante `gcc`.
 
-:::{tip} Desafíos rápidos para probar en el editor
+::::{tip} Desafíos rápidos para probar en el editor
 1. **Modificar el rango:** Cambia la condición `i < 5` por `i <= 10` y observa cómo cambia la salida sin modificar la estructura del programa.
-2. **Simular lectura de sensor:** Reemplaza el cálculo lineal por una conversión a voltaje (por ejemplo, `float voltaje = (valor_adc * 5.0) / 1023.0;` como en un conversor ADC de 10 bits) e imprímelo usando el especificador `%.2f`.
+2. **Simular lectura de sensor:** Reemplaza el cálculo lineal por una conversión a voltaje (por ejemplo, `float voltaje = (valor_adc * 5.0) / 1023.0;` como en un conversor ADC de 10 bits) y muestra su valor usando el especificador `%.2f`.
 3. **Explorar el flujo de compilación:** Introduce deliberadamente un error de sintaxis (por ejemplo, omite un `;`) para observar cómo el **Compilador** detiene el proceso antes de generar el binario ejecutable.
-:::
 
 
-```{code} C++
-#include <stdio.h>
-
-int main() {
-    printf("Iniciando muestreo de sensor...\n");
-
-    for (int i = 0; i < 5; i++) {
-        int valor_adc = i * 250;
-        printf("Muestra %d: ADC = %d\n", i, valor_adc);
-    }
-
-    printf("Muestreo finalizado.\n");
-    return 0;
-}
-```
-
-```{iframe} https://onecompiler.com/embed/c?hideNew=true&hideLanguageSelection=true&theme=light
+```{card}
+:::{iframe} /C-compiler/base-page.html#code=%23include%20%3Cstdio.h%3E%0A%23include%20%3Cstdlib.h%3E%0A%0Aint%20main%28%29%20%7B%0A%20%20%20%20printf%28%22Iniciando%20muestreo%20de%20sensor...%5Cn%22%29%3B%0A%0A%20%20%20%20for%20%28int%20i%20%3D%200%3B%20i%20%3C%205%3B%20i%2B%2B%29%20%7B%0A%20%20%20%20%20%20%20%20int%20valor_adc%20%3D%20i%20%2A%20250%3B%0A%20%20%20%20%20%20%20%20printf%28%22Muestra%20%25d%3A%20ADC%20%3D%20%25d%5Cn%22%2C%20i%2C%20valor_adc%29%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20printf%28%22Muestreo%20finalizado.%5Cn%22%29%3B%0A%20%20%20%20exit%28EXIT_SUCCESS%29%3B%0A%7D
 :width: 100%
-:align: center
-:label: onecompiler-for
+:::
 ```
 
 
-Editor interactivo de C: modificación y ejecución en tiempo real de un ciclo `for`.
+::::
+
+
+
 
 :::{note} Nota sobre la compilación en línea
-Este entorno ejecuta el código mediante **compilación nativa** en un servidor remoto con `gcc`. Al realizar cualquier cambio en el editor de la izquierda, el panel derecho recompila y ejecuta automáticamente el binario resultante.
+Este entorno ejecuta el código mediante **compilación nativa** en un servidor remoto con `gcc`, ofrecida como servicio en [WandBox](https://wandbox.org/). Al realizar cualquier cambio en el editor, el código se debe «Compilar y Ejecutar». La salida se muestra en la consola simulada.
 :::

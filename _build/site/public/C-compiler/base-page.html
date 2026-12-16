@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Compilador C Interactivo — ELO20225</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --term-bg: #0f172a;
+      --term-text: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --surface-hover: #334155;
+        --border: #475569;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #38bdf8;
+        --primary-hover: #0ea5e9;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 12px;
+      line-height: 1.5;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .toolbar-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    select:hover, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button:disabled:hover { cursor: not-allowed; }
+    button.btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.btn-secondary:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      resize: vertical;
+      tab-size: 4;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .grid-io {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) { .grid-io { grid-template-columns: 1fr; } }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    pre#output {
+      margin: 0;
+      padding: 12px;
+      min-height: 92px;
+      max-height: 220px;
+      overflow: auto;
+      border-radius: 6px;
+      background: var(--term-bg);
+      color: var(--term-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+    .err { color: #f87171; }
+    footer.credits-footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    footer.credits-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer.credits-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span class="toolbar-title">Práctica en línea C &bull; ELO20225</span>
+    <div class="toolbar-actions">
+      <select id="stdSel" title="Estándar del lenguaje C">
+        <option value="c17" selected>Estándar C17</option>
+        <option value="c23">Estándar C23</option>
+        <option value="c11">Estándar C11</option>
+      </select>
+      <button type="button" class="btn-secondary" onclick="restaurarCodigo()" title="Volver al código original de este ejercicio">Restaurar ↻</button>
+      <button type="button" id="compileBtn" class="btn-secondary" onclick="compilarCodigo()">🔨 Compilar</button>
+      <button type="button" id="runBtn" onclick="ejecutarCodigo()" disabled title="Compila el código primero para habilitar la ejecución">▶ Ejecutar</button>
+    </div>
+  </div>
+
+  <textarea id="editor" rows="12" spellcheck="false">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int n = 5;
+    printf("Hola ELO20225, n = %d\n", n);
+    exit(EXIT_SUCCESS);
+}</textarea>
+
+  <div class="grid-io">
+    <div>
+      <label for="stdinBox">Entrada estándar (stdin)</label>
+      <textarea id="stdinBox" rows="4" placeholder="Datos para scanf..."></textarea>
+    </div>
+    <div>
+      <label>Salida / Mensajes del compilador</label>
+      <pre id="output"></pre>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://wandbox.org/api/compile.json";
+    const editor = document.getElementById("editor");
+    const stdinBox = document.getElementById("stdinBox");
+    const stdSel = document.getElementById("stdSel");
+    const outputBox = document.getElementById("output");
+
+    // Lee parámetros desde hash (#code=...&stdin=...&std=...) o query string (?...)
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashRaw = window.location.hash.startsWith("#")
+      ? window.location.hash.slice(1)
+      : "";
+    const hashParams = new URLSearchParams(hashRaw);
+
+    function getParam(name) {
+      return searchParams.get(name) ?? hashParams.get(name);
+    }
+
+    const codeParam = getParam("code");
+    const stdinParam = getParam("stdin");
+    const stdParam = getParam("std");
+
+    if (codeParam !== null) {
+      editor.value = codeParam;
+    }
+    if (stdinParam !== null) {
+      stdinBox.value = stdinParam;
+    }
+    if (stdParam !== null) {
+      const stdLower = stdParam.toLowerCase();
+      if (["c17", "c23", "c11"].includes(stdLower)) {
+        stdSel.value = stdLower;
+      }
+    }
+
+    // Guardar estado inicial después de aplicar los parámetros de URL
+    const ESTADO_INICIAL = {
+      code: editor.value,
+      stdin: stdinBox.value,
+      std: stdSel.value
+    };
+
+    const compileBtn = document.getElementById("compileBtn");
+    const runBtn = document.getElementById("runBtn");
+
+    let ultimaCompilacionClave = null;
+    let compilacionExitosa = false;
+
+    function claveCompilacion(code, stdOption) {
+      return stdOption + "::" + code;
+    }
+
+    function invalidarCompilacion() {
+      ultimaCompilacionClave = null;
+      compilacionExitosa = false;
+      runBtn.disabled = true;
+      runBtn.title = "Compila el código primero para habilitar la ejecución";
+    }
+
+    function restaurarCodigo() {
+      const huboCambios =
+        editor.value !== ESTADO_INICIAL.code ||
+        stdinBox.value !== ESTADO_INICIAL.stdin;
+
+      if (!huboCambios || confirm("¿Restaurar el código y la entrada estándar iniciales?")) {
+        editor.value = ESTADO_INICIAL.code;
+        stdinBox.value = ESTADO_INICIAL.stdin;
+        stdSel.value = ESTADO_INICIAL.std;
+        invalidarCompilacion();
+        outputBox.classList.remove("err");
+        outputBox.textContent = "Código restaurado al estado inicial.";
+      }
+    }
+
+    // Soporte para tecla Tab dentro del editor (4 espacios)
+    editor.addEventListener("keydown", function (e) {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const start = this.selectionStart;
+        const end = this.selectionEnd;
+        this.value = this.value.substring(0, start) + "    " + this.value.substring(end);
+        this.selectionStart = this.selectionEnd = start + 4;
+        // También invalida compilación al insertar tabulación
+        if (claveCompilacion(editor.value, stdSel.value) !== ultimaCompilacionClave) {
+          invalidarCompilacion();
+        }
+      }
+    });
+
+    // Invalida el estado de compilación y desactiva Ejecutar si el código o el estándar cambian
+    editor.addEventListener("input", function () {
+      if (claveCompilacion(editor.value, stdSel.value) !== ultimaCompilacionClave) {
+        invalidarCompilacion();
+      }
+    });
+
+    stdSel.addEventListener("change", function () {
+      if (claveCompilacion(editor.value, stdSel.value) !== ultimaCompilacionClave) {
+        invalidarCompilacion();
+      }
+    });
+
+    async function invocarWandbox(code, stdin, stdOption) {
+      const resp = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          compiler: "gcc-head-c",
+          code: code,
+          stdin: stdin,
+          options: "warning," + stdOption
+        })
+      });
+
+      const data = await resp.json();
+      if (!resp.ok) {
+        throw new Error("Error HTTP " + resp.status);
+      }
+      return data;
+    }
+
+    function formatearSalida(data, soloCompilacion) {
+      if (data.compiler_error) {
+        return {
+          isError: true,
+          text: "Error de compilación:\n" + data.compiler_error
+        };
+      }
+
+      const compWarn = data.compiler_message || "";
+      if (soloCompilacion) {
+        let msg = "Compilación exitosa";
+        if (compWarn) {
+          msg += "\n[Advertencias del compilador]\n" + compWarn;
+        }
+        return { isError: false, text: msg };
+      }
+
+      const progOut = data.program_output || "";
+      const progErr = data.program_error || "";
+
+      if (progErr && !progOut) {
+        return { isError: true, text: progErr };
+      }
+
+      let texto = progOut;
+      if (compWarn) texto = "[Advertencias del compilador]\n" + compWarn + "\n" + texto;
+      if (progErr) texto += "\n[stderr]\n" + progErr;
+      return {
+        isError: false,
+        text: texto.trim() || "(Programa finalizado sin salida)"
+      };
+    }
+
+    async function compilarCodigo() {
+      const code = editor.value;
+      const stdin = stdinBox.value;
+      const stdOption = stdSel.value;
+      const claveActual = claveCompilacion(code, stdOption);
+
+      compileBtn.disabled = true;
+      runBtn.disabled = true;
+      compilacionExitosa = false;
+      outputBox.classList.remove("err");
+      outputBox.textContent = "Compilando (-std=" + stdOption + " -Wall)...";
+
+      try {
+        const data = await invocarWandbox(code, stdin, stdOption);
+        const res = formatearSalida(data, true);
+
+        if (res.isError) {
+          ultimaCompilacionClave = null;
+          compilacionExitosa = false;
+          runBtn.title = "Corrige los errores de compilación";
+          outputBox.classList.add("err");
+        } else {
+          ultimaCompilacionClave = claveActual;
+          compilacionExitosa = true;
+          runBtn.title = "Ejecutar programa compilado";
+        }
+        outputBox.textContent = res.text;
+      } catch (err) {
+        ultimaCompilacionClave = null;
+        compilacionExitosa = false;
+        outputBox.classList.add("err");
+        outputBox.textContent = "Error de conexión:\n" + err.message;
+      } finally {
+        compileBtn.disabled = false;
+        runBtn.disabled = !compilacionExitosa;
+      }
+    }
+
+    async function ejecutarCodigo() {
+      if (!compilacionExitosa) return;
+
+      const code = editor.value;
+      const stdin = stdinBox.value;
+      const stdOption = stdSel.value;
+
+      compileBtn.disabled = true;
+      runBtn.disabled = true;
+      outputBox.classList.remove("err");
+      outputBox.textContent = "Ejecutando (-std=" + stdOption + " -Wall)...";
+
+      try {
+        const data = await invocarWandbox(code, stdin, stdOption);
+        const res = formatearSalida(data, false);
+        if (res.isError) outputBox.classList.add("err");
+        outputBox.textContent = res.text;
+      } catch (err) {
+        outputBox.classList.add("err");
+        outputBox.textContent = "Error de conexión:\n" + err.message;
+      } finally {
+        compileBtn.disabled = false;
+        runBtn.disabled = !compilacionExitosa;
+      }
+    }
+  </script>
+  <footer class="credits-footer">
+    Compilación remota ejecutada mediante <a href="https://wandbox.org/" target="_blank" rel="noopener noreferrer">Wandbox</a> (GCC) &bull; ELO20225
+  </footer>
+</body>
+</html>

@@ -55,6 +55,7 @@ project:
     - references.bib
   static_files:
     - ./C-cuestionario
+    - ./C-compiler
   #references:
     #docs: http://localhost/docs
     
