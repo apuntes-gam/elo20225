@@ -1,7 +1,7 @@
 ---
 title: "Primer programa y operadores"
 label: "C-hola-mundo"
-short_title: "Primer programa"
+short_title: "Primer programa y operadores"
 ---
 
 # Primeros Pasos — Entrada y Salida Estándar
@@ -14,30 +14,46 @@ Para interactuar con el usuario por consola utilizamos dos funciones de `<stdio.
 
 ```c
 #include <stdio.h>
+#include <stdlib.h>
 
 int main() {
     float base, altura, area;
 
-    printf("Ingrese la base del rectangulo: ");
+    printf("Base del rectangulo: ");
     scanf("%f", &base);
+    printf("%f\n", base);
 
-    printf("Ingrese la altura del rectangulo: ");
+    printf("Altura del rectangulo: ");
     scanf("%f", &altura);
+    printf("%f\n", altura);
 
     area = base * altura;
 
-    printf("El area resultante es: %.2f unidades cuadradas\n", area);
-    return 0;
+    printf("Area: %.2f [unidades cuadradas]\n", area);
+    exit(EXIT_SUCCESS);
 }
 ```
 
-### Explicación paso a paso
-* `scanf("%f", &base);`: Espera a que el usuario escriba un número decimal, lo convierte a formato `float` y lo deposita directamente en la dirección de memoria de `base` (`&base`).
+:::{note} Explicación paso a paso
+* `scanf("%f", &base)`: Espera a que el usuario escriba un número decimal, lo convierte a formato `float` y lo deposita directamente en la dirección de memoria de `base` (`&base`).
 * Sin el símbolo `&`, `scanf` interpretaría el contenido basura de `base` como una dirección de memoria, provocando un fallo crítico (*Segmentation Fault*).
-
+:::
 ---
 
 ## Cierre Primeros Pasos
+
+:::{note} Instrucciones
+Copia el código anterior en el editor. Debes tener en consideración que la entrada de datos desde teclado es simulada: en la caja *Entrada estándar* ingresa los datos de entrada uno por línea. En este ejemplo, debido a que el código tiene dos peticiones desde teclado ("dos `scanf()`"), entonces debes escribir dos líneas, una por cada dato de entrada.
+:::
+
+```{card}
+:::{iframe} /C-compiler/base-page.html
+:width: 100%
+:class: c-compiler-frame-620px
+:::
+```
+
+
 
 ::::{tip} Ejercicios
 :class: dropdown
@@ -45,7 +61,7 @@ int main() {
 
 :::{iframe} /C-cuestionario/cierre-entrada-salida.html
 :width: 100%
-:class: iframe-auto
+:class: iframe-cuestionario
 :::
 
 ::::

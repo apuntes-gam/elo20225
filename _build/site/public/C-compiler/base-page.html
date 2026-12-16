@@ -176,14 +176,7 @@
     </div>
   </div>
 
-  <textarea id="editor" rows="12" spellcheck="false">#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-
-int main(void) {
-    int n = 5;
-    printf("Hola ELO20225, n = %d\n", n);
-    exit(EXIT_SUCCESS);
-}</textarea>
+  <textarea id="editor" rows="6" spellcheck="false" placeholder="Escribe tu código en C aquí..."></textarea>
 
   <div class="grid-io">
     <div>
@@ -238,6 +231,44 @@ int main(void) {
       std: stdSel.value
     };
 
+    function obtenerAlturaDocumento() {
+      const body = document.body;
+      const html = document.documentElement;
+      return Math.ceil(
+        Math.max(
+          body ? body.scrollHeight : 0,
+          body ? body.offsetHeight : 0,
+          html ? html.scrollHeight : 0,
+          html ? html.offsetHeight : 0
+        )
+      );
+    }
+
+    function notificarAlturaIframe() {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(
+          { type: "c-compiler-height", height: obtenerAlturaDocumento() },
+          "*"
+        );
+      }
+    }
+
+    function ajustarAlturaEditor() {
+      const lineas = editor.value.split("\n").length;
+      editor.rows = Math.max(4, lineas);
+      editor.style.height = "auto";
+      editor.style.height = editor.scrollHeight + "px";
+      notificarAlturaIframe();
+    }
+
+    ajustarAlturaEditor();
+    window.addEventListener("load", notificarAlturaIframe);
+    window.addEventListener("resize", notificarAlturaIframe);
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(notificarAlturaIframe);
+      ro.observe(document.body);
+    }
+
     const compileBtn = document.getElementById("compileBtn");
     const runBtn = document.getElementById("runBtn");
 
@@ -265,6 +296,7 @@ int main(void) {
         stdinBox.value = ESTADO_INICIAL.stdin;
         stdSel.value = ESTADO_INICIAL.std;
         invalidarCompilacion();
+        ajustarAlturaEditor();
         outputBox.classList.remove("err");
         outputBox.textContent = "Código restaurado al estado inicial.";
       }
@@ -278,15 +310,16 @@ int main(void) {
         const end = this.selectionEnd;
         this.value = this.value.substring(0, start) + "    " + this.value.substring(end);
         this.selectionStart = this.selectionEnd = start + 4;
-        // También invalida compilación al insertar tabulación
+        ajustarAlturaEditor();
         if (claveCompilacion(editor.value, stdSel.value) !== ultimaCompilacionClave) {
           invalidarCompilacion();
         }
       }
     });
 
-    // Invalida el estado de compilación y desactiva Ejecutar si el código o el estándar cambian
+    // Ajusta la altura del editor e invalida compilación si el código cambia
     editor.addEventListener("input", function () {
+      ajustarAlturaEditor();
       if (claveCompilacion(editor.value, stdSel.value) !== ultimaCompilacionClave) {
         invalidarCompilacion();
       }
@@ -385,6 +418,7 @@ int main(void) {
       } finally {
         compileBtn.disabled = false;
         runBtn.disabled = !compilacionExitosa;
+        notificarAlturaIframe();
       }
     }
 
@@ -411,6 +445,7 @@ int main(void) {
       } finally {
         compileBtn.disabled = false;
         runBtn.disabled = !compilacionExitosa;
+        notificarAlturaIframe();
       }
     }
   </script>

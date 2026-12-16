@@ -74,7 +74,7 @@ site:
     primary_sidebar_footer: ""
   options:
     scripts:
-      - resize-iframe.js
+      - /C-compiler/resize-iframe.js
     style: custom.css
     execute:
       execute_notebooks: "force"

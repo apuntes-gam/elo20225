@@ -30,10 +30,19 @@ figure svg[id^="mermaid-"] {
   margin-right: auto !important;
 }
 
-.iframe-cuestionario iframe {
+/*.iframe-cuestionario iframe {
   height: 800px;
   border: none;
   border-radius: 0.5rem;
+}*/
+
+.iframe-cuestionario,
+.iframe-cuestionario iframe {
+  width: 100%;
+  border: none;
+  border-radius: 0.5rem;
+  max-height: none;
+  overflow: visible;
 }
 
 .iframe-auto iframe {
@@ -41,5 +50,19 @@ figure svg[id^="mermaid-"] {
   height: 800px;
   border: 10px;
   overflow: hidden;
+  display: block;
+}
+
+.c-compiler-frame-620px,
+.c-compiler-frame-620px iframe {
+  width: 100% !important;
+  /*min-height: 520px !important;*/
+  height: 620px !important;
+}
+
+.c-compiler-frame,
+.c-compiler-frame iframe {
+  width: 100%;
+  border: none;
   display: block;
 }
