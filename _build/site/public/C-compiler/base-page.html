@@ -96,23 +96,6 @@
       background: var(--surface-hover);
       border-color: var(--primary);
     }
-    textarea#editor {
-      width: 100%;
-      min-height: 220px;
-      box-sizing: border-box;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13.5px;
-      line-height: 1.5;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--text);
-      resize: vertical;
-      tab-size: 4;
-    }
-
     textarea {
       width: 100%;
       box-sizing: border-box;
@@ -128,9 +111,13 @@
       resize: vertical;
       tab-size: 4;
     }
-
-
-      
+    textarea#editor {
+      min-height: 340px;
+      max-height: 340px;
+      font-size: 12.5px;
+      overflow-y: auto;
+      resize: vertical;
+    }
     textarea:focus {
       outline: none;
       border-color: var(--primary);
@@ -211,6 +198,7 @@
 
   <script>
     const API_URL = "https://wandbox.org/api/compile.json";
+    const MAX_EDITOR_HEIGHT = 340;
     const editor = document.getElementById("editor");
     const stdinBox = document.getElementById("stdinBox");
     const stdSel = document.getElementById("stdSel");
@@ -277,7 +265,8 @@
       const lineas = editor.value.split("\n").length;
       editor.rows = Math.max(4, lineas);
       editor.style.height = "auto";
-      editor.style.height = editor.scrollHeight + "px";
+      const altoDeseado = Math.min(editor.scrollHeight, MAX_EDITOR_HEIGHT);
+      editor.style.height = altoDeseado + "px";
       notificarAlturaIframe();
     }
 

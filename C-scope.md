@@ -79,11 +79,32 @@ int main() {
 ```
 
 :::{tip} Conexión con el Diseño Modular (`.h` / `.c`)
-Cuando dividamos un proyecto en múltiples archivos fuente `.c` y cabeceras `.h` (en la sección de **Funciones y Modularización**), el modificador `static` aplicado a nivel de archivo será nuestra herramienta principal para mantener privadas las variables internas de un módulo, respetando el principio de **ocultamiento de información**.
+Cuando un proyecto se divide en múltiples archivos fuente `.c` y cabeceras `.h` (ver Sección **Funciones y Modularización**), el modificador `static` aplicado a nivel de archivo será la herramienta principal para mantener privadas las variables internas de un módulo, respetando el principio de **ocultamiento de datos**.
 :::
 
 
 # Cierre de Ámbitos de Variables
+
+::::{tip} Práctica en línea
+:class: dropdown
+
+:::{note} Instrucciones
+**Contador de eventos con persistencia local y control de ámbito**
+
+Implementa la función `registrarEvento(int delta)` para acumular cambios positivos sin utilizar variables globales mutables:
+
+1. Declara dentro de `registrarEvento` una variable local persistente (`static int totalEventos = 0;`) que conserve su valor entre llamadas.
+2. Declara una variable local automática (`int pasoActual = delta;`) que se reinicie en cada invocación.
+3. Si `pasoActual > 0`, suma `pasoActual` a `totalEventos` e imprime `Delta: <pasoActual> | Acumulado: <totalEventos>\n`. Si `pasoActual <= 0`, omite la suma e imprime `Delta <pasoActual> ignorado (debe ser positivo)\n`.
+4. Observa cómo la variable local `totalEventos` declarada en `main()` permanece independiente del estado interno de `registrarEvento`.
+:::
+
+:::{iframe} /C-compiler/base-page.html#code=%23include%20%3Cstdio.h%3E%0A%23include%20%3Cstdlib.h%3E%0A%0Avoid%20registrarEvento%28int%20delta%29%20%7B%0A%20%20%20%20%2F%2F%20TODO%3A%20Declara%20%27totalEventos%27%20con%20persistencia%20entre%20llamadas%20%28static%29%0A%20%20%20%20%2F%2F%20TODO%3A%20Declara%20%27pasoActual%27%20con%20tiempo%20de%20vida%20autom%C3%A1tico%0A%0A%20%20%20%20%2F%2F%20TODO%3A%20Si%20pasoActual%20%3E%200%2C%20actualiza%20el%20acumulado%20e%20imprime%3A%0A%20%20%20%20%2F%2F%20%20%20%20%20%20%20printf%28%22Delta%3A%20%25d%20%7C%20Acumulado%3A%20%25d%5Cn%22%2C%20pasoActual%2C%20totalEventos%29%3B%0A%20%20%20%20%2F%2F%20%20%20%20%20%20%20En%20caso%20contrario%2C%20imprime%3A%0A%20%20%20%20%2F%2F%20%20%20%20%20%20%20printf%28%22Delta%20%25d%20ignorado%20%28debe%20ser%20positivo%29%5Cn%22%2C%20pasoActual%29%3B%0A%7D%0A%0Aint%20main%28%29%20%7B%0A%20%20%20%20int%20totalEventos%20%3D%20999%3B%20%2F%2F%20%C3%81mbito%20local%20a%20main%28%29%0A%0A%20%20%20%20registrarEvento%283%29%3B%0A%20%20%20%20registrarEvento%28-2%29%3B%0A%20%20%20%20registrarEvento%285%29%3B%0A%0A%20%20%20%20printf%28%22Variable%20local%20%27totalEventos%27%20en%20main%28%29%3A%20%25d%5Cn%22%2C%20totalEventos%29%3B%0A%0A%20%20%20%20exit%28EXIT_SUCCESS%29%3B%0A%7D
+:width: 100%
+:class: c-compiler-frame-620px
+:::
+
+::::
 
 ::::{tip} Ejercicios
 :class: dropdown
@@ -91,7 +112,7 @@ Cuando dividamos un proyecto en múltiples archivos fuente `.c` y cabeceras `.h`
 
 :::{iframe} /C-cuestionario/cierre-ambito.html
 :width: 100%
-:class: iframe-auto
+:class: iframe-cuestionario-880px
 :::
 
 ::::

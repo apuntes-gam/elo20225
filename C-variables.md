@@ -245,7 +245,7 @@ Haga un programa que muestre en pantalla el tamaño en bytes de las variables de
 
 :::{iframe} /C-cuestionario/cierre-variables.html
 :width: 100%
-:class: iframe-auto
+:class: iframe-cuestionario-880px
 :::
 
 ::::

@@ -6,7 +6,6 @@ project:
   source_url: false
   title: Programación Procedural y Orientada a Objetos
   description: Apuntes
-
   # keywords: []
   #authors: [Gabriel Astudillo Muñoz]
   # To autogenerate a Table of Contents, run "myst init --write-toc"
@@ -73,8 +72,8 @@ site:
     primary_sidebar_header: ""
     primary_sidebar_footer: ""
   options:
-    scripts:
-      - /C-compiler/resize-iframe.js
+    #scripts:
+    #  - /C-compiler/resize-iframe.js
     style: custom.css
     execute:
       execute_notebooks: "force"
