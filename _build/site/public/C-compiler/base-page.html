@@ -96,6 +96,23 @@
       background: var(--surface-hover);
       border-color: var(--primary);
     }
+    textarea#editor {
+      width: 100%;
+      min-height: 220px;
+      box-sizing: border-box;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      resize: vertical;
+      tab-size: 4;
+    }
+
     textarea {
       width: 100%;
       box-sizing: border-box;
@@ -111,6 +128,9 @@
       resize: vertical;
       tab-size: 4;
     }
+
+
+      
     textarea:focus {
       outline: none;
       border-color: var(--primary);
@@ -132,8 +152,8 @@
     pre#output {
       margin: 0;
       padding: 12px;
-      min-height: 92px;
-      max-height: 220px;
+      min-height: 82px;
+      max-height: 160px;
       overflow: auto;
       border-radius: 6px;
       background: var(--term-bg);

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Compilador C Interactivo — ELO20225</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --term-bg: #0f172a;
+      --term-text: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --border: #475569;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #38bdf8;
+        --primary-hover: #0ea5e9;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 12px;
+      line-height: 1.5;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .toolbar span {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: var(--primary-hover); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      resize: vertical;
+      tab-size: 4;
+    }
+    .grid-io {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) { .grid-io { grid-template-columns: 1fr; } }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    pre#output {
+      margin: 0;
+      padding: 12px;
+      min-height: 92px;
+      max-height: 220px;
+      overflow: auto;
+      border-radius: 6px;
+      background: var(--term-bg);
+      color: var(--term-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+    .err { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Laboratorio C (GCC) &bull; ELO20225</span>
+    <button id="runBtn" onclick="ejecutarCodigo()">▶ Compilar y Ejecutar</button>
+  </div>
+
+  <textarea id="editor" rows="12" spellcheck="false">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int n = 5;
+    printf("Hola ELO20225, n = %d\n", n);
+    exit(EXIT_SUCCESS);
+}</textarea>
+
+  <div class="grid-io">
+    <div>
+      <label for="stdinBox">Entrada estándar (stdin)</label>
+      <textarea id="stdinBox" rows="4" placeholder="Datos para scanf..."></textarea>
+    </div>
+    <div>
+      <label>Salida / Mensajes del compilador</label>
+      <pre id="output">Presiona "Compilar y Ejecutar" para ver el resultado.</pre>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://api.onlinecompiler.io/api/v2/run-code/";
+    const API_KEY = "af1aa099bc08bc5cefb9f2a9abca4762";
+
+    // Permite precargar código vía ?code=encodeURIComponent(...)
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("code")) {
+      document.getElementById("editor").value = params.get("code");
+    }
+
+    // Soporte para tecla Tab dentro del editor
+    document.getElementById("editor").addEventListener("keydown", function (e) {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const start = this.selectionStart;
+        const end = this.selectionEnd;
+        this.value = this.value.substring(0, start) + "    " + this.value.substring(end);
+        this.selectionStart = this.selectionEnd = start + 4;
+      }
+    });
+
+    async function ejecutarCodigo() {
+      const btn = document.getElementById("runBtn");
+      const out = document.getElementById("output");
+      const code = document.getElementById("editor").value;
+      const input = document.getElementById("stdinBox").value;
+
+      btn.disabled = true;
+      out.classList.remove("err");
+      out.textContent = "Compilando y ejecutando...";
+
+      try {
+        const resp = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": API_KEY
+          },
+          body: JSON.stringify({
+            compiler: "gcc-13",
+            code: code,
+            input: input
+          })
+        });
+
+        const data = await resp.json();
+
+        if (!resp.ok) {
+          out.classList.add("err");
+          out.textContent = "Error HTTP " + resp.status + ":\n" + JSON.stringify(data, null, 2);
+          return;
+        }
+
+        // Mostrar errores de compilación/ejecución o salida estándar
+        const stderr = data.error || data.stderr || "";
+        const stdout = data.output || data.stdout || "";
+
+        if (stderr && !stdout) {
+          out.classList.add("err");
+          out.textContent = stderr;
+        } else {
+          out.textContent = (stdout + (stderr ? "\n[stderr]\n" + stderr : "")).trim() || "(Programa finalizado sin salida)";
+        }
+      } catch (err) {
+        out.classList.add("err");
+        out.textContent = "No se pudo conectar con OnlineCompiler.io:\n" + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

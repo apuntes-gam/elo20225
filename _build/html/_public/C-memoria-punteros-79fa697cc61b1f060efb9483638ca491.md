@@ -1,0 +1,38 @@
+---
+title: "Memoria y punteros"
+short_title: "Memoria y punteros"
+---
+
+# Organización de la Memoria y Mapas de Memoria
+
+De acuerdo con el modelo de Von Neumann, toda memoria principal es un arreglo lineal de bytes donde cada celda (**registro de memoria**) almacena **1 byte (8 bits)** y posee una dirección única (usualmente expresada en hexadecimal, `0x...`).
+
+
+---
+
+# Direcciones de Memoria y Punteros
+
+Todo objeto almacenado en memoria posee una dirección base. En C disponemos de dos operadores fundamentales para trabajar con direcciones:
+
+* **Operador de dirección (`&`):** Obtiene la dirección de memoria donde comienza una variable (se imprime con el especificador `%p` en `printf`).
+* **Operador de indirección / desreferencia (`*`):** Declara una variable **puntero** (que almacena una dirección de memoria) o accede/modifica el contenido almacenado en dicha dirección.
+
+```c
+double a0 = 10.0;
+double* ptr_a0 = &a0; // ptr_a0 guarda la dirección de memoria de a0
+
+printf("Dirección de a0: %p\n", ptr_a0);
+printf("Valor apuntado:  %f\n", *ptr_a0); // Lee 10.0
+
+*ptr_a0 = 45.6; // Modifica indirectamente el contenido de a0 a 45.6
+```
+
+# Relación entre Arreglos y Punteros
+
+El nombre de un arreglo equivale a la dirección de memoria de su primer elemento (`voltajes == &voltajes[0]`):
+
+```c
+double voltajes[3] = {3.4, 4.8, 1.2};
+double* ptr_test = &voltajes[1]; // Apunta al segundo elemento (4.8)
+*ptr_test = 666.0;               // Equivalente a voltajes[1] = 666.0
+```

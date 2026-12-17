@@ -42,17 +42,19 @@ int main() {
 
 ## Cierre Primeros Pasos
 
+::::{tip} Práctica en línea
+:class: dropdown
+
 :::{note} Instrucciones
 Copia el código anterior en el editor. Debes tener en consideración que la entrada de datos desde teclado es simulada: en la caja *Entrada estándar* ingresa los datos de entrada uno por línea. En este ejemplo, debido a que el código tiene dos peticiones desde teclado ("dos `scanf()`"), entonces debes escribir dos líneas, una por cada dato de entrada.
 :::
 
-```{card}
 :::{iframe} /C-compiler/base-page.html
 :width: 100%
 :class: c-compiler-frame-620px
 :::
-```
 
+::::
 
 
 ::::{tip} Ejercicios
@@ -61,7 +63,7 @@ Copia el código anterior en el editor. Debes tener en consideración que la ent
 
 :::{iframe} /C-cuestionario/cierre-entrada-salida.html
 :width: 100%
-:class: iframe-cuestionario
+:class: iframe-cuestionario-880px
 :::
 
 ::::
@@ -70,7 +72,7 @@ Copia el código anterior en el editor. Debes tener en consideración que la ent
 
 # Operadores en C
 
-## Fundamentos Teóricos
+# Descripción
 
 Los operadores permiten construir expresiones matemáticas, comparaciones y evaluaciones lógicas:
 
@@ -91,6 +93,7 @@ Los operadores permiten construir expresiones matemáticas, comparaciones y eval
 
 ```c
 #include <stdio.h>
+#include <stdlib.h>
 
 int main() {
     int a = 17, b = 5;
@@ -104,18 +107,33 @@ int main() {
     int enRango = (contador >= 10) && (contador <= 20); // Verdadero (1)
 
     printf("17 / 5 = %d con residuo %d\n", cociente, residuo);
-    printf("Contador final: %d | ¿En rango [10,20]?: %d\n", contador, enRango);
+    printf("Contador final: %d\n", contador);
+    printf("¿En rango [10,20]?: %d\n", enRango);
 
-    return 0;
+    exit(EXIT_SUCCESS);
 }
 ```
 
-### Explicación paso a paso
+:::{important} Explicación paso a paso
 * Cuando ambos operandos de `/` son enteros (`int`), C realiza una **división entera** truncando la parte decimal (`17 / 5 = 3`).
 * El operador módulo `%` solo funciona con números enteros y es muy útil para verificar paridad (`n % 2 == 0`) o ciclos periódicos.
-
+:::
 
 ## Cierre Operadores en C
+
+::::{tip} Práctica en línea
+:class: dropdown
+
+:::{note} Instrucciones
+Copie y modifique el código anterior en el editor. 
+:::
+
+:::{iframe} /C-compiler/base-page.html
+:width: 100%
+:class: c-compiler-frame-620px
+:::
+
+::::
 
 ::::{tip} Ejercicios
 :class: dropdown
@@ -123,7 +141,7 @@ int main() {
 
 :::{iframe} /C-cuestionario/cierre-operadores.html
 :width: 100%
-:class: iframe-auto
+:class: iframe-cuestionario-880px
 :::
 
 ::::
