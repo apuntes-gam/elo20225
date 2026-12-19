@@ -6,17 +6,27 @@ label: "C-memoria-punteros"
 
 # Organización de la Memoria y Mapas de Memoria
 
-De acuerdo con el modelo de Von Neumann, toda memoria principal es un arreglo lineal de bytes donde cada celda (**registro de memoria**) almacena **1 byte (8 bits)** y posee una dirección única (usualmente expresada en hexadecimal, `0x...`).
+De acuerdo con el modelo de Von Neumann, toda memoria principal es un arreglo lineal de bytes donde cada celda (**registro de memoria**) almacena **1 byte (8 bits)** y posee una dirección única (usualmente expresada en hexadecimal, `0x...`). La {numref}`Figura %s <mem-ejempo01>` muestra un posible mapa de memoria para la instrucción `double a0=10.0`. 
 
+```{figure} images/mem-ejempo01.png
+:label:mem-ejempo01
+:width: 60%
+:align: center
+
+Mapa de memoria para una variable del tipo `double`.
+```
+
+El nombre de un variable (por ejemplo, `a0`) representa una dirección de memoria (por ejemplo `0x00000008`). Esta dirección de memoria es la dirección base donde comienzan los datos de la variable. Como la variable es un `double`, entonces el dato (`10.0`) se codifica en 8 Bytes. La dirección de memoria de la variable `a0` se escribe `&a0`.
 
 ---
 
 # Direcciones de Memoria y Punteros
 
-Todo objeto almacenado en memoria posee una dirección base. En C disponemos de dos operadores fundamentales para trabajar con direcciones:
+Toda variable almacenada en memoria posee una dirección base. C tiene dos operadores fundamentales para trabajar con direcciones:
 
 * **Operador de dirección (`&`):** Obtiene la dirección de memoria donde comienza una variable (se imprime con el especificador `%p` en `printf`).
 * **Operador de indirección / desreferencia (`*`):** Declara una variable **puntero** (que almacena una dirección de memoria) o accede/modifica el contenido almacenado en dicha dirección.
+
 
 ```c
 double a0 = 10.0;
@@ -27,6 +37,7 @@ printf("Valor apuntado:  %f\n", *ptr_a0); // Lee 10.0
 
 *ptr_a0 = 45.6; // Modifica indirectamente el contenido de a0 a 45.6
 ```
+
 
 # Relación entre Arreglos y Punteros
 
